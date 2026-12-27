@@ -1,0 +1,191 @@
+# Counterexamples to the F-conjecture in positive characteristic
+
+This repository contains the computer verifications for Valery Alexeev’s paper
+*Counterexamples to the F-conjecture in positive characteristic*. The programs
+check the finite calculations used in Sections 4–9. The coefficient tables
+and the lists of centers are part of the definitions of the divisors.
+
+## Running the checks
+
+Use Python 3.9 or later and a C++17 compiler such as GCC or Clang. Python
+uses only its standard library. The input data are included in the repository.
+All calculations use integers, rational numbers or finite fields.
+
+From the repository root, run
+
+~~~sh
+python3 run.py
+~~~
+
+The [driver](run.py) runs nine Python programs and compiles and runs four
+C++ programs in a temporary directory. It uses `c++` by default. To choose
+another compiler, set `CXX`, for example `CXX=clang++ python3 run.py`.
+Keep assertions enabled and run Python without `-O`.
+
+A successful run ends with `All requested verifications passed.` Compare
+the output with [expected.log](expected.log). The order of entries in a
+printed dictionary may vary. The full run took about 15 minutes on the
+machine used to check the paper. The 40-mark calculation takes most of
+that time.
+
+To check selected groups, pass their names as arguments. For example,
+
+~~~sh
+python3 run.py p7 asymptotics
+~~~
+
+To run only the Python programs, use `python3 run.py --python-only`.
+This skips the C++ enumerations for `p3`, `p5` and the orders 11 and 13 in
+`odd`. All four are needed for the full verification.
+
+## Guide to the calculations
+
+The degrees in the last column are the degrees of the pullbacks of the
+divisors to the parametrizing line.
+
+| Paper | Group | Curve or estimate | Degree |
+| --- | --- | --- | ---: |
+| §4 | [`p2`](p2/) | Characteristic 2, 33 marks | −2 |
+| §5 | [`p3`](p3/) | Characteristic 3, 28 marks | −4,248,000 |
+| §6 | [`p5`](p5/) | Characteristic 5, 40 marks | −96 |
+| §7 | [`p7`](p7/) | Characteristic 7, 17 marks | −1 |
+| §8 | [`odd`](odd/) | Full paired power curves for $q=11,13,17,25$ | $-2(q+1)$ |
+| §9 | [`asymptotics`](asymptotics/) | Numerical estimates for the logarithmic bound | — |
+
+The notation below follows the corresponding section of the paper. A subset
+of labels is stored as a nonnegative integer. Bit $i$, starting with the
+least significant bit at index zero, is one exactly when label $i$ belongs
+to the subset.
+
+### §4. Characteristic two
+
+[`p2/check.py`](p2/check.py) reads [`centers.txt`](p2/centers.txt) down the
+left half of the table in §4.2 and then down the right half. Each row gives
+the mask, radius, cardinality and orbit size. The program constructs the
+5,376 permutations of the finite labels and the 13 orbits. It checks that
+the blocks together with two copies of each group contain every pair of
+finite labels twice.
+
+For a subset $I$ of finite labels, the program minimizes $|I|$, $33-|I|$
+and $r_X+\min(w,33-w)$ over the orbit elements $X$, where
+$w=|I\triangle X|$. This includes the complements of the centers. For the
+two tests it fixes $X$ to a representative and varies $Y$ in its orbit and
+the subsequent orbits. The size bounds for the two orientations of (4.2)
+are $33-|X\triangle Y|$ and $|X\triangle Y|$. Among 201,152 pairs these
+leave 3,983 and 1,637 tests, respectively. The condition $r_X+2r_Y<33$
+in (4.3) leaves 14,416 tests, with equality in 4,886.
+
+[`p2/sign.py`](p2/sign.py) checks the table in Proposition 4.2 and
+independently multiplies all 42 bracket identities (4.5). Once the
+arguments are ordered, the exponents of all 112 brackets vanish and
+the remaining sign is $-1$.
+
+### §5. Characteristic three
+
+Write $\mathbf F_{27}=\mathbf F_3[\theta]/(\theta^3-\theta+1)$ and encode
+$a_0+a_1\theta+a_2\theta^2$ by $a_0+3a_1+9a_2$, with digits 0, 1, 2.
+Use the side of each split omitting the extra mark. The header of
+[`p3/weights.txt`](p3/weights.txt) gives $28,w,\tau,\gamma,c$ and the
+number of orbits. Each remaining row gives the least mask in an orbit and
+its value of $h$ **before** subtracting $c=32,000$.
+
+[`p3/verify.cpp`](p3/verify.cpp) expands the 64,200 orbits for Lemma 5.2.
+Translation by the span of $1,\theta$ minimizes the low nine bits, with
+ties broken by the least translation code. The program checks the orbit
+assignment of all $64\cdot 2^{18}$ resulting masks. Single-label changes
+give $\lambda=11$ and the centers. Second differences give
+$\sum_k\sigma_k=265$. Complementation exchanges base sizes $k$ and $26-k$.
+
+The program orders the 32,768 nonempty center orbits by $h$ and then by
+their least masks. It tests pairs satisfying $h(X)+2h(Y)<W$. Bounds on
+$h$ by subset size reduce 1,566,926,901 pairs to 63,207,141 full
+evaluations of the four positive terms in (5.4). The largest deficit
+is 137, giving the bound 31,525 in Lemma 5.2. Subtracting $c$ changes
+the degree from −15,000,000 to −4,248,000.
+
+[`p3/nonlift.py`](p3/nonlift.py) constructs the matrix of Lemma 5.3 over
+$\mathbf F_{27}$ from (5.1) and (5.6). Its 702 rows are indexed by triples
+$(z,b,i)$. The first 513 columns comprise 351 monomials and 162 vectors
+defining the quotients. The next 11 columns are the $Q_k$, and the last
+is the error column. The ranks at 513, 524 and 525 columns are 488, 499
+and 500, respectively.
+
+### §6. Characteristic five
+
+In [`p5/centers40.txt`](p5/centers40.txt) the first line gives the number
+of deletions, the deleted labels and $c=1081$. Subsequent rows give a
+representative mask, the radius and the orbit size. Number the remaining
+labels in increasing order from zero. Under the group of order 24 the
+480,070 rows give 11,472,372 centers before complementation.
+
+[`p5/support.py`](p5/support.py) checks the 1,300 crossings of blocks of
+different directions, the group action and the block values. Only exact
+matches with centers of radius at most 14,053 need be tested. The least
+listed radius is 14,029 and changing one label costs at least 1,081.
+
+[`p5/verify.cpp`](p5/verify.cpp) checks all orbit sizes and the two
+hypotheses of Lemma 6.2. It orders the family indices, allowing repetition,
+and fixes the first center to its representative. In (6.2) it tries both
+orientations of $Y$ and in (6.3) both orientations of $Z$.
+
+Let $R$ be the sum of the radii. Write $d=w(X\triangle Y)$ in (6.2) and
+$d=w(X\triangle Y\triangle Z)$ in (6.3). The inequalities are automatic
+if $R+d\ge 52c$. For $R<52c$ the search radius in units of $c$ is
+$b=\lfloor(52c-1-R)/c\rfloor$. At most $\lfloor b/2\rfloor$ bits on
+the 12 single marks can differ. For rows sharing the same value of
+$\lceil r_X/c\rceil$ the program first uses the least radius, then checks
+each candidate at its actual radius.
+
+| Test | Candidates with $R<52c$ | Tested with $R+d<52c$ |
+| --- | ---: | ---: |
+| (6.2) | 5,513,293,940,116 | 86,352,154 |
+| (6.3) | 1,908,591,100,240 | 427,008 |
+
+The boundary and cotangent contributions give $1,093,876-1,093,972=-96$.
+
+### §7. Characteristic seven
+
+[`p7/check.py`](p7/check.py) evaluates $g$ on all $2^{16}$ subsets and
+checks invariance under the generators of the group. There are 168 orbits
+of subsets $U$ with at least three labels. For each representative the
+program enumerates partitions $U=A\sqcup B\sqcup C$ into three nonempty
+parts, putting the first label in $A$ and the first remaining label in $B$.
+The 13,122,077 tests of (7.1) account for 694,337,290 partitions after
+weighting by orbit sizes. Equality holds in 13,832,176 cases. The
+minimum and maximum are 0 and 18.
+
+### §8. Odd prime powers
+
+The uniform construction in Theorem 8.16 needs no computation. The four
+remaining orders use the following checks.
+
+- [`odd/q25.py`](odd/q25.py) and [`odd/q17.py`](odd/q17.py) construct the
+  weighted families and check the applicable incidences (C1)–(C5) of
+  Proposition 8.19. Simultaneous complementation reduces the tests to
+  pairs with at least one small center. They also check the local
+  inequalities for sets crossing nested centers in Lemma 8.12 and the
+  bounds and necessary conditions in Lemma 8.14. The values of $M$ are
+  15,611,703 and 183,746,885,511, and the degrees are −52 and −36.
+- [`odd/tables.py`](odd/tables.py) checks that the hexadecimal digits in
+  [`q11.txt`](odd/q11.txt) and [`q13.txt`](odd/q13.txt) agree with the
+  coefficients embedded in the C++ programs. The digits give the
+  corrections in order of increasing least orbit mask, as in §8.4.
+- [`odd/q11.cpp`](odd/q11.cpp) and [`odd/q13.cpp`](odd/q13.cpp) expand
+  3,412 and 31,882 orbits, check the symmetry reductions and evaluate
+  the F-inequalities for the four types of partitions in Theorem 8.21.
+  The four `Checks` lines follow cases (a)–(d) in that order. The degrees
+  are −24 and −28.
+
+### §9. Logarithmic bound
+
+[`asymptotics/check.py`](asymptotics/check.py) enumerates the 11 graphs
+with five edges, maximum degree two and no isolated vertices. It checks the
+reduction to four disjoint edges or one of the four graphs in Lemma 9.4
+and computes their coefficients by summing over sign vectors. The smallest
+lower bound is $72413/32000>2.26$.
+
+The same program checks the numerical bounds in Proposition 9.7 and the
+sampling estimates in §9.5 using rational arithmetic. It uses 60 terms of
+the series for $\exp(25)$ to bound the logarithm at $q=140,000,000$.
+The final comparison is $50759/9000000<57/10057$. The proof of existence
+is probabilistic. This check uses no random trials.

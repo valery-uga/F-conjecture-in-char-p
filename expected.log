@@ -1,0 +1,83 @@
+[p2/check.py]
+Degree -2
+Pairs, two orientations, tests, ties 201152 3983 1637 14416 4886
+[p2/sign.py]
+left 00 40 right 74 40
+left 74 24 right 36 24
+left 36 60 right 00 60
+left 76 34 right 26 34
+left 26 00 right 54 00
+left 54 66 right 76 66
+Matched all six orbits, reversing exactly one.
+42 identities, 112 brackets, exponents zero, sign -1
+[p3/verify.cpp]
+Label count 28, group order 2106, orbit count 64200
+Block cost 2633951730, initial degree -15000000
+Lipschitz error 11, sum of elementary errors 265, descent steps at most 38
+Nonempty center orbits 32768
+Pairs 1566926901, third costs 1170214172, full tests 63207141
+Largest pair deficit 137
+Error bound 31525, correction 32000, final degree -4248000
+[p3/nonlift.py]
+702 rows, 513 columns, rank 488
+702 rows, 524 columns, rank 499
+702 rows, 525 columns, rank 500
+The common error column is independent.
+[p5/support.py]
+crossings 1300 group 24 degree -96
+[p5/verify.cpp]
+labels 40, group 24, full weight 56212
+480070 families, 11472372 centers before complements
+two candidates 5513293940116, tested 86352154, immediate 33138717
+three candidates 1908591100240, tested 427008, immediate 381565
+block weight 20 value 14053 count 12
+block weight 25 value 14029 count 4
+block weight 25 value 14053 count 24
+block weight 30 value 14053 count 12
+boundary 1093876, cotangent 1093972, degree -96
+[p7/check.py]
+Full set 37 block 7 degree -1
+Union orbits 168 direct tests 13122077
+Partitions 694337290 zeros 13832176 range 0 to 18
+[odd/tables.py]
+Order 11: 3412 matching digits, maximum 12
+Order 13: 31882 matching digits, maximum 6
+[odd/q25.py]
+two-center local margins {-1: 51, 0: 198, 1: 6}
+nested crossing patterns 1800
+small and large intersections 1300 1300
+all center pairs after simultaneous complementation {'small': 1300, 'mixed': 2600}
+scale 15611703 degree -52
+[odd/q17.py]
+two-center local margins {-1: 51, 0: 198, 1: 6}
+nested crossing patterns 1800
+family sizes E, K, T 612 612 4896
+all center pairs up to simultaneous complementation {'small': 612, 'mixed': 1224}
+alternative flag entries {(1, 1, 0, 1): 9792, (1, 2, 0, 0): 19584}
+scale 183746885511 degree -36
+[odd/q11.cpp]
+Orbits 3412, pullback degree -24
+Checks 108589691
+Checks 1795147
+Checks 127636
+Checks 3506696
+PASS
+[odd/q13.cpp]
+Orbits 31882, pullback degree -28
+Checks 10455165675
+Checks 263522239
+Checks 20962210
+Checks 33729224
+PASS
+[asymptotics/check.py]
+11 five-edge graphs checked
+Walsh*16 (38, 44, 10, 0) lower bound 18449/8000
+Walsh*16 (40, 32, 8, 0) lower bound 2447/1000
+Walsh*16 (40, 56, 16, 0) lower bound 9597/4000
+Walsh*16 (39, 55, 19, 1) lower bound 72413/32000
+Graph and correction bounds passed.
+j = 3 deviation 69/5000 exponent ratio 211600/94227
+j = 4 deviation 79/5000 exponent ratio 2496400/562863
+j = 5 deviation 99/5000 exponent ratio 435600/62867
+Upper bound 50759/9000000 is below 57/10057
+All requested verifications passed.
