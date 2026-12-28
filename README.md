@@ -97,11 +97,12 @@ give $\lambda=11$ and the centers. Second differences give
 $\sum_k\sigma_k=265$. Complementation exchanges base sizes $k$ and $26-k$.
 
 The program orders the 32,768 nonempty center orbits by $h$ and then by
-their least masks. It tests pairs satisfying $h(X)+2h(Y)<W$. Bounds on
-$h$ by subset size reduce 1,566,926,901 pairs to 63,207,141 full
-evaluations of the four positive terms in (5.4). The largest deficit
-is 137, giving the bound 31,525 in Lemma 5.2. Subtracting $c$ changes
-the degree from −15,000,000 to −4,248,000.
+their least masks. It tests pairs satisfying $h(X)+2h(Y)<W$. Of the
+1,566,926,901 pairs, the bounds by subset size leave 1,170,214,172 for
+which the program looks up $h(X\triangle Y)$. After this lookup,
+63,207,141 pairs require evaluation of the four positive terms in (5.4).
+The largest deficit is 137, giving the bound 31,525 in Lemma 5.2.
+Subtracting $c$ changes the degree from −15,000,000 to −4,248,000.
 
 [`p3/nonlift.py`](p3/nonlift.py) constructs the matrix of Lemma 5.3 over
 $\mathbf F_{27}$ from (5.1) and (5.6). Its 702 rows are indexed by triples
@@ -166,6 +167,8 @@ remaining orders use the following checks.
   inequalities for sets crossing nested centers in Lemma 8.12 and the
   bounds and necessary conditions in Lemma 8.14. The values of $M$ are
   15,611,703 and 183,746,885,511, and the degrees are −52 and −36.
+  In the output of `q17.py`, `T` denotes the 4,896 sets in $\mathcal L$.
+  The full family $\mathcal T$ in §8.3 contains $612+612+4896=6120$ sets.
 - [`odd/tables.py`](odd/tables.py) checks that the hexadecimal digits in
   [`q11.txt`](odd/q11.txt) and [`q13.txt`](odd/q13.txt) agree with the
   coefficients embedded in the C++ programs. The digits give the
