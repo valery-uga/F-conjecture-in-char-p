@@ -67,8 +67,10 @@
 \begin{document}
 \maketitle
 
-This supplement proves the logarithmic bound on $n_0(p)$ in Remark~1.4(2)
-of \emph{Counterexamples to the F-conjecture in positive characteristic}.
+As in Corollary~1.3 of \emph{Counterexamples to the F-conjecture in
+positive characteristic}, let $n_0(p)$ be the least number of marks
+for which the F-conjecture fails over $\overline{\bF}_p$.
+This supplement proves the logarithmic bound in Remark~1.4(2).
 We use the notation and numbering of the paper (\texttt{fp2.tex}).
 References with prefix A are internal. Those with prefix B refer to
 the nonlifting supplement, \texttt{nonlifting/proof.pdf}.
@@ -76,7 +78,8 @@ the nonlifting supplement, \texttt{nonlifting/proof.pdf}.
 \section{Projections of the paired power curves}
 
 We retain a small number of pairs of marks of the curve $f_q$ of
-Section~3. The result holds for prime powers. Taking $q=p$ gives
+Section~3. The result holds for odd prime powers $q\ge140\,000\,000$.
+Taking $q=p$ gives
 \[
   n_0(p)\le 2\left\lceil\frac{2}{(0.0105)^2}\log(420p)\right\rceil
    \qquad(p\ge140\,000\,000),
@@ -95,7 +98,7 @@ to admit no lift to characteristic zero, even after a finite cover.
 \end{theorem}
 
 The point of this estimate is that it applies to projections of the same explicit
-family in each characteristic. We first give a sufficient condition on a collection
+family in each odd characteristic. We first give a sufficient condition on a collection
 of partitions into two blocks. We then choose the forms at random. We can afford
 to omit a small number of the rational parameters when defining the divisor.
 
@@ -118,13 +121,16 @@ in this section using rational arithmetic.
 \end{array}
 \end{equation}
 
-Call a set of blocks \emph{compatible} if it contains no complementary blocks.
-A nonempty intersection of at most $j$ blocks, $2\le j\le5$, has normalized size
-at least the lower bound in column $j$, since the blocks are compatible and the
-lower bounds decrease with $j$.
+A nonempty intersection of at most $j$ blocks, $2\le j\le5$, has
+normalized size at least the lower bound in column $j$. Indeed, after
+removing repetitions the blocks have distinct directions, since two
+different blocks of the same direction are complementary. Now use
+$\mu(Z)=2$ for a single block and the fact that the lower bounds
+decrease with $j$.
 
 As in \S8.2.1, let $\cE$ consist of the intersections
-$E=Z\cap W$ of two blocks of different directions.
+$E=Z\cap W$ of two blocks of different directions. We say that $E$
+\emph{crosses} a block if it meets both the block and its complement.
 By \eqref{asym:bounds}, $E$ crosses every block of any other direction.
 Thus $E$ determines $Z,W$, its \emph{defining blocks}. For $E\ne F$ in $\cE$ we have
 \begin{equation}\label{asym:EF}
@@ -134,7 +140,8 @@ Thus $E$ determines $Z,W$, its \emph{defining blocks}. For $E\ne F$ in $\cE$ we 
         0.266&\text{if $E,F$ have no common defining block},
    \end{cases}
 \end{equation}
-since $E\cap F$ is empty or the intersection of three or four compatible blocks.
+since $E\cap F$ is empty or the intersection of three or four blocks
+of distinct directions.
 
 \subsection{The divisor}
 The \emph{centers} are the blocks. Fix the constants
@@ -152,8 +159,8 @@ If $E$ does not cross $Z$, set $v_Z^E(I)=0$.
 The function $u_E(Y)$ equals $\tau$ if $E\subseteq Y$ and decreases linearly to zero
 as the normalized size of the part of $E$ outside $Y$ increases to $\tau$.
 We call the two terms in the maximum defining $v_Z^E$ the first and second
-\emph{clauses}. A split $\{I,I\cc\}$
-has the following \emph{entries}, with costs $c$ and corrections $\gamma$.
+\emph{clauses}. Each \emph{entry} of a split $\{I,I\cc\}$ has a
+cost $c$ and a correction~$\gamma$.
 \begin{center}
 \begin{tabular}{@{}lll@{}}
 \toprule
@@ -164,12 +171,15 @@ center, at a block $Z$&$1+\mu(I\symd Z)$&$\theta+\lambda\sum_{E\in\cE}v_Z^E(I)$\
 \end{tabular}
 \end{center}
 As in \S8.1.1, we identify the center entries of $I$ at $Z$ and
-of $I\cc$ at $Z\cc$. An entry is \emph{retained} if its cost exceeds the minimal cost of
+of $I\cc$ at $Z\cc$. Their costs agree and the two clauses in the
+correction are interchanged. An entry is \emph{retained} if its cost exceeds the minimal cost of
 an entry of the same split by at most $\rho$. Define
 \begin{equation}\label{asym:binh}
    h(I)=\min\{c(e)-\gamma(e):\ e\text{ a retained entry of }\{I,I\cc\}\}.
 \end{equation}
-This is a symmetric function. We will see that corrections of retained entries are smaller than
+Set $h(\emptyset)=h(V)=0$. This gives a symmetric function $h$, and
+we denote by $D_h$ the divisor defined by \textup{(2.1)} of the paper.
+We will see that corrections of retained entries are smaller than
 $\rho$. Discarding the other entries keeps the sums in the corrections under control.
 
 \begin{lemma}\label{asym:binbasic}
@@ -218,7 +228,7 @@ Let the ordinary entry at $Y$ be retained.
 \begin{enumerate}
 \item Every vertex of $\Gamma_Y$ has at most two neighbors, and two neighbors of a vertex are not
 complementary.
-\item Five active sets cannot intersect pairwise. In particular every label lies in at most four
+\item Five distinct active sets cannot intersect pairwise. In particular every label lies in at most four
 active sets.
 \item $\sum_{E\in\cE}u_E(Y)\le4\tau$.
 \end{enumerate}
@@ -232,14 +242,17 @@ neighbors of pairwise different directions, the three active sets cover $Z$ exce
 $Z\cap W_1\cc\cap W_2\cc\cap W_3\cc$, so $\mu(Z\cap Y)>2-0.266-3\tau$. Both contradict
 Lemma~\ref{asym:retained}(1), as $2-0.266-3\tau=1.6125$.
 
-(2) Suppose $E_1,\dots,E_5$ are active and intersect pairwise. Then the set of their defining
-blocks is compatible, since complementary blocks would define disjoint sets. Any
+(2) Suppose five distinct active sets $E_1,\dots,E_5$ intersect pairwise.
+The distinct blocks used to define them have distinct directions,
+since complementary blocks would define disjoint sets. Any
 four of the $E_i$ have a union of normalized size less than $\mu(Y)+4\tau\le2.26$. We show that
 some four of them have a larger union.
 
-The five sets are the edges of a graph with maximal degree at most two, by (1), whose components
-are therefore paths and cycles. Write $P_v$ and $C_v$ for the path and the cycle with $v$ vertices.
-If four of the edges are disjoint, then by \eqref{asym:EF} the union of the corresponding sets has
+Consider the subgraph of $\Gamma_Y$ consisting of the five corresponding
+edges and their endpoints. By (1) it has maximum degree at most two,
+so its components are paths and cycles. Write $P_v$ and $C_v$ for
+the path and the cycle with $v$ vertices.
+If four edges are vertex-disjoint, then by \eqref{asym:EF} the union of the corresponding sets has
 size at least $4\cdot0.9895-6\cdot0.266>2.36$. Otherwise four of the five edges form one of the
 graphs
 \[
@@ -248,7 +261,7 @@ graphs
 where $+$ denotes disjoint union. Indeed, a component with at least five vertices contains $P_5$. Also
 a component $C_3$, $C_4$ or $P_4$ leaves at least one edge in another component, which gives
 $C_3+P_2$ or $P_4+P_2$. If all components are $P_2$ or $P_3$, there are either two components
-$P_3$ or four disjoint edges.
+$P_3$ or four vertex-disjoint edges.
 
 Let $\Gamma$ be one of these four graphs, with $v\le6$ vertices $Z_1,\dots,Z_v$, and let
 $s_i$ be $1$ or $-1$ according as a uniformly chosen label lies in $Z_i$ or in $Z_i\cc$.
@@ -266,8 +279,11 @@ cube $\{1,-1\}^v$. Write $G=\sum_J\wh G(J)s_J$, where
    c=\wh G(\emptyset),\qquad a_j=\sum_{\#J=j}\abs{\wh G(J)} .
 \]
 Only even $j$ occur since $G$ is even. For the distribution given by the labels,
-$\mathbb E(s_is_j)=\mu(Z_i\cap Z_j)-1$ for $i\ne j$, by reversal. Hence the
-absolute value of a second moment is at most $\beta$. Each of the sixteen sign
+reversal gives the mixed second moments
+\[
+  \mathbb E(s_is_j)=\mu(Z_i\cap Z_j)-1,\qquad i\ne j .
+\]
+Their absolute values are at most $\beta$. Each of the sixteen sign
 patterns on four vertices has probability within $0.016/4$ of $1/16$ by
 \eqref{asym:bounds}, so the fourth moments on distinct vertices have absolute value
 at most $0.064$. For the sixth moments we use $1$. Thus the normalized size of
@@ -314,20 +330,21 @@ $\sum_Ev_Z^E(I)\le2\tau$.
 \end{lemma}
 
 \begin{proof}
-Let $E\ne F$ cross $Z$. Then $E\cap Z$ and $F\cap Z$ are intersections of three compatible
-blocks, and $E\cap F\cap Z$ is empty or an intersection of at least four. If both had
+Let $E\ne F$ cross $Z$. Then $E\cap Z$ and $F\cap Z$ are intersections
+of three blocks of distinct directions, and $E\cap F\cap Z$ is empty
+or an intersection of four or five blocks of distinct directions. If both had
 $\mu(\,\cdot\cap Z\cap I)<\tau$, then
 \[
    \mu(Z\setminus I)>2\cdot0.486-0.266-2\tau=0.625,
 \]
-contradicting Lemma~\ref{asym:retained}(2). The second statement is the first one for $I\cc$ and
-$Z\cc$.
+contradicting Lemma~\ref{asym:retained}(2). For the second bound replace
+$I,Z$ by $I\cc,Z\cc$.
 \end{proof}
 
 \begin{corollary}\label{asym:limits}
-The correction of a retained ordinary entry is at most $\gamma_{\rm o}=4\lambda\tau=0.0648$, and
-the correction of a retained center entry is at most
-$\gamma_{\rm c}=\theta+2\lambda\tau=0.0381$.
+For a retained entry the correction is at most
+$\gamma_{\rm o}=4\lambda\tau=0.0648$ in the ordinary case and
+$\gamma_{\rm c}=\theta+2\lambda\tau=0.0381$ in the center case.
 \end{corollary}
 
 \subsection{The F-inequalities}\label{asym:binf}
@@ -335,10 +352,15 @@ $\gamma_{\rm c}=\theta+2\lambda\tau=0.0381$.
 The divisor $D_h$ is F-nef.
 \end{proposition}
 
-Fix a partition into flags $A,B,C,D$. For each pair split choose a retained
-entry attaining the minimum in \eqref{asym:binh}. For the pair and flag entries
-we use the notation of \S8.1.2 for the total costs and of Lemma~8.6(2)
-for the total corrections. We choose the flag entries separately in each case.
+Fix a partition into flags $A,B,C,D$. For each of the three pair
+splits choose a retained entry minimizing $c-\gamma$ among all
+retained entries of that split, as in \eqref{asym:binh}. Its cost $c$
+need not be minimal. We choose an entry for each of the four flag
+splits separately in each case. Following the notation of \S8.1.2
+and Lemma~8.6(2), write $c_{\rm pairs},\gamma_{\rm pairs}$ for
+the sums of the costs and corrections of the three chosen pair
+entries, respectively, and $c_{\rm flags},\gamma_{\rm flags}$ for
+the corresponding sums over the four chosen flag entries.
 
 \begin{lemma}\label{asym:binprinciple}
 Suppose that $c_{\rm pairs}-c_{\rm flags}+\rho>\gamma_{\rm pairs}$. Then \textup{(2.3)} holds if
@@ -459,7 +481,7 @@ $\gamma_{\rm pairs}<1$.
 
 \subsubsection{Two center entries of the same direction}
 Let the entries be those of $AB$ at $Z$ and of $AC$ at $W$, and the ordinary entry at $BC$. Since
-$(AB\symd Z)\symd(AC\symd W)\symd BC=Z\symd W$, we have $c_{\rm pairs}\ge2+\mu(Z\symd W)$. If $W=Z\cc$, this is $6$, and the ordinary
+$(AB\symd Z)\symd(AC\symd W)\symd BC=Z\symd W$, we have $c_{\rm pairs}\ge2+\mu(Z\symd W)$. If $W=Z\cc$, this gives $c_{\rm pairs}\ge6$, and the ordinary
 entries at the flags cost $4$.
 
 Let $W=Z$. Take the center entries of $A$ and of $ABC$ at $Z$ and the ordinary entries at $B$ and
@@ -499,11 +521,20 @@ The two claims give \eqref{asym:bingoal}, the constants $\theta$ canceling.
 \subsubsection{Two center entries of different directions}\label{asym:bindifferent}
 Take the center entries of $AB$ at $Z$ and $AC$ at $W$, with $Z,W$ of
 different directions, and the ordinary entry at $BC$. For the flags take
-the four ordinary entries, so that $c_{\rm flags}=4$. The four cells
-$R,S,P,Q$ of \S8.1.2 now all belong to $\cE$.
-Every label lies in at least as many of the sets $AB\symd Z$, $AC\symd W$, $BC$ as of
-$Z\symd W$ (zero or one), and the difference is $0$ or $2$. Let $J$ be the set of labels for
-which it is $2$, and $\eps=\mu(J)$. Since $\mu(Z\symd W)=4-2\mu(R)\ge2-2\beta$,
+the ordinary entries, so $c_{\rm flags}=4$. The four cells
+of \S8.1.2,
+\[
+   R=Z\cap W,\qquad S=Z\cc\cap W\cc,\qquad
+   P=Z\setminus W,\qquad Q=W\setminus Z,
+\]
+now all belong to $\cE$. Let $J$ consist of the labels lying in at
+least two of $AB\symd Z$, $AC\symd W$, $BC$. The symmetric difference
+of these three sets is $Z\symd W$, so their indicator functions satisfy
+\[
+   \ind_{AB\symd Z}+\ind_{AC\symd W}+\ind_{BC}
+        =\ind_{Z\symd W}+2\ind_J .
+\]
+Put $\eps=\mu(J)$. Since $\mu(Z\symd W)=4-2\mu(R)\ge2-2\beta$,
 \[
    c_{\rm pairs}-c_{\rm flags}=\mu(Z\symd W)-2+2\eps\ \ge\ 2\eps-2\beta .
 \]
@@ -523,8 +554,9 @@ $u_S(D)\ge\tau-\mu(S\cap J)$.
 \emph{The ordinary entry at $BC$.} Let $u_E(BC)>0$. By \eqref{asym:bintie}, $R\cap BC\subseteq J$,
 so $\mu(E\cap R)<\tau+\eps<0.234$. As $E\cap R$ is an intersection of at most four blocks, it is
 empty. In the same way $E\cap S=\emptyset$. If a defining block of $E$ had a direction different
-from those of $Z$ and $W$, one of $E\cap R$, $E\cap S$ would be a nonempty intersection of three
-or four compatible blocks. Hence $E$ is one of the four cells, and so $E=P$ or $E=Q$. By
+from those of $Z$ and $W$, one of $E\cap R$, $E\cap S$ would be a
+nonempty intersection of three or four blocks of distinct directions.
+Hence $E$ is one of the four cells, and so $E=P$ or $E=Q$. By
 \eqref{asym:bintie}, $P\cap C\subseteq J$ and $Q\cap B\subseteq J$, so
 \[
    u_P(BC)\le u_P(B)+\mu(P\cap J),\qquad u_Q(BC)\le u_Q(C)+\mu(Q\cap J).
@@ -568,13 +600,13 @@ and since $\lambda\tau-\theta=\beta$ and $3\lambda=1.2$,
 This completes the proof of Proposition~\ref{asym:binfnef}. \qed
 
 \subsection{Choosing the pairs}\label{asym:sample}
-We return to $q,m$ as in Theorem~\ref{thm:asymptotics}, with $d$ as in
-Section~3. Put $Q=q+1$. We have $m\ge8$ and
+We return to $q,m$ as in Theorem~\ref{thm:asymptotics}. Put
+$d=(q-1)/2$ as in Section~3 and $Q=q+1$. We have $m\ge8$ and
 \begin{equation}\label{asym:m}
    \frac mQ<\frac{2\log(420q)/\beta^2+1}{q}<0.00325 .
 \end{equation}
-Indeed, the middle expression decreases with $q$ in our range, and
-$\log(420\cdot140\,000\,000)<25$.
+Indeed, $\log(420\cdot140\,000\,000)<25$ and the middle expression
+decreases with $q$ in our range.
 
 Choose $m$ out of the $Q$ projective linear forms over $\bF_q$ uniformly
 without replacement. Take representatives $L_1,\ldots,L_m$ and the $2m$
@@ -586,9 +618,11 @@ sections take the two values $1,-1$, and changing the representative can
 only interchange them. Their fibers are complementary blocks, one label
 of each pair in each block.
 
-We count the violations of \eqref{asym:bounds} for $j$ distinct eligible
-parameters with a choice of signs at them, identifying a choice with its
-simultaneous reversal. For $j=2$ count just one violation per bad unordered
+For each set of $j$ distinct eligible parameters, $2\le j\le5$, we
+test the bounds in column $j$ of \eqref{asym:bounds}, even if some
+of the corresponding partitions coincide. We count violations for
+each choice of signs at these parameters, identifying a choice with
+its simultaneous reversal. For $j=2$ count just one violation per bad unordered
 pair. Indeed, if the normalized size of one intersection is $a$, then the
 other three have sizes $a,2-a,2-a$. Denote the total count by $B$.
 For each violation omit one of its parameters, with both signs, from the list
@@ -597,8 +631,11 @@ distinct directions, since coincident partitions would violate the first bound.
 By construction \eqref{asym:bounds} holds for these directions.
 
 \subsubsection{The mean for one test}
+As in Section~3, let $\qc$ be the quadratic character of $\bF_q$,
+extended by $\qc(0)=0$, with values read as integers.
 Fix $j$ distinct rational parameters $z_1,\ldots,z_j$ and signs
-$e_1,\ldots,e_j$. Choose a vector representative $v_i$ of each $z_i$. For a
+$e_1,\ldots,e_j$. For each $z_i$ fix a nonzero vector representative
+$v_i\in\bF_q^2$, the same for all forms. For a
 projective form $L$ let $Y(L)=2$ if $(\qc(L(v_i)))_i$ equals $(e_i)_i$ or
 $(-e_i)_i$, and let $Y(L)=0$ otherwise, in particular if any evaluation is zero.
 The two alternatives make $Y$ independent of the representative of $L$. If the
@@ -624,12 +661,12 @@ conditions gives
                 \prod_{i\in J}e_i\qc(L(v_i)).
 \]
 Complete sums over the projective line of forms vanish for $\#J=2$, by the
-ratio argument. For $\#J=4$ the four zeroes are distinct. Send three of them
+ratio argument. For $\#J=4$ the four zeros are distinct. Send three of them
 to $0,1,\infty$ by a projective change of coordinates. Up to sign the sum
 is the cubic sum of Lemma~8.14, since a change of representative
 multiplies the product of the four forms by a fourth power. Applying
 that lemma with the integer $r=\lceil\sqrt q\rceil$ bounds the absolute value of the sum by
-$q/r+r<2\sqrt q+1$. Omitting the other zeroes costs at most $j-\#J$ in
+$q/r+r<2\sqrt q+1$. Omitting the other zeros costs at most $j-\#J$ in
 each sum, proving \eqref{asym:mean}, where we used $\sqrt q>11\,800$.
 
 \subsubsection{The probability of a violation}
@@ -691,11 +728,20 @@ $\binom Qj\le Q q^{j-1}$ and $q^{1/5}>40$, we conclude that
 
 \subsubsection{The condition for nonlifting}
 Let $H$ be the indicator of failure of the sign condition of
-Proposition~B.1. As in the proof of Corollary~B.2,
-for each $t\in\bP^1(\bF_{q^2})\setminus\bP^1(\bF_q)$ exactly half the
-projective forms give each sign of $\qc_{q^2}(L(t))$.
-The probability that all sampled forms
-give the same sign is at most $2^{1-m}$. Thus
+Proposition~B.1. Write $\qc_{q^2}$ for the quadratic character of
+$\bF_{q^2}$. For each $t\in\bP^1(\bF_{q^2})\setminus\bP^1(\bF_q)$
+evaluate all forms on a common vector representative of $t$.
+Changing this representative multiplies all signs by the same sign.
+As in the proof of Corollary~B.2, exactly half the projective forms
+give each sign of $\qc_{q^2}(L(t))$. Since $m<Q/2$ by \eqref{asym:m},
+for fixed $t$ the probability
+that all sampled forms give the same sign is therefore
+\[
+   2\frac{\binom{Q/2}{m}}{\binom Qm}
+     =2\prod_{i=0}^{m-1}\frac{Q/2-i}{Q-i}
+     \le 2^{1-m}.
+\]
+Summing over the $q^2-q$ possible points $t$ gives
 $\mathbb E H\le q^2 2^{1-m}<10^{-6}$, using $m\ge8\log q$ and $\log 2>1/2$.
 
 \begin{proof}[Proof of Theorem~\ref{thm:asymptotics}]
@@ -710,16 +756,23 @@ expectation. Then $H=0$, and we have a collection of at least $Q-m-B$
 directions satisfying \eqref{asym:bounds}. Use these directions in the
 definition \eqref{asym:binh} of $h$.
 
-The sections are distinct and there is no total collision, since the two
-members of a pair agree only at the zero of their form. Let
+The chosen forms have distinct zeros, so sections from different
+pairs are distinct. Since the characteristic is odd, the two members
+of each pair agree only at the zero of their form. In particular,
+they are distinct and there is no total collision. Let
 $f\colon\bP^1\to\oM_{0,n}$ be the resulting map. By
 Proposition~2.2 and Lemma~\ref{asym:binbasic}, the first
 term in \textup{(2.6)} is $4d$ and every recorded set $Y$ contributes
 $h(Y)-\mu(Y)\le0$. This includes all contacts at the omitted parameters.
 At each retained parameter both complementary blocks are recorded, each
-contributing at most $1-\theta-2$. Consequently
+contributing at most $1-\theta-2$. Our choice of sample gives
 \[
-  \deg f^*D_h\le 2(q-1)-2(Q-m-B)(1+\theta)<0 .
+   \frac{m+B}{Q}<\frac{\theta}{1+\theta},
+   \qquad\text{hence}\qquad (Q-m-B)(1+\theta)>Q=q+1 .
+\]
+Consequently
+\[
+  \deg f^*D_h\le 2(q-1)-2(Q-m-B)(1+\theta)<-4 .
 \]
 By Proposition~\ref{asym:binfnef} and Corollary~2.3 this
 gives a counterexample, with integral divisor $10^4n D_h$. Since $H=0$,
