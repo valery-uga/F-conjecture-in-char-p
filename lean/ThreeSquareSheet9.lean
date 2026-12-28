@@ -1,0 +1,61 @@
+import ThreeSquareEdges
+namespace FP.Three.Net
+set_option maxRecDepth 16384
+set_option maxHeartbeats 20000000
+def trial155 : Wires := doubleHints 155
+theorem square155 : packed 2 18 cache2 cache18 trial155 := by decide +kernel
+def trial156 : Wires := doubleHints 156
+theorem square156 : packed 3 18 cache3 cache18 trial156 := by decide +kernel
+def trial157 : Wires := doubleHints 157
+theorem square157 : packed 4 18 cache4 cache18 trial157 := by decide +kernel
+def trial158 : Wires := doubleHints 158
+theorem square158 : packed 5 18 cache5 cache18 trial158 := by decide +kernel
+def trial159 : Wires := doubleHints 159
+theorem square159 : packed 6 18 cache6 cache18 trial159 := by decide +kernel
+def trial160 : Wires := doubleHints 160
+theorem square160 : packed 7 18 cache7 cache18 trial160 := by decide +kernel
+def trial161 : Wires := doubleHints 161
+theorem square161 : packed 8 18 cache8 cache18 trial161 := by decide +kernel
+def trial162 : Wires := doubleHints 162
+theorem square162 : packed 9 18 cache9 cache18 trial162 := by decide +kernel
+def trial163 : Wires := doubleHints 163
+theorem square163 : packed 10 18 cache10 cache18 trial163 := by decide +kernel
+def trial164 : Wires := doubleHints 164
+theorem square164 : packed 11 18 cache11 cache18 trial164 := by decide +kernel
+def trial165 : Wires := doubleHints 165
+theorem square165 : packed 12 18 cache12 cache18 trial165 := by decide +kernel
+def trial166 : Wires := doubleHints 166
+theorem square166 : packed 13 18 cache13 cache18 trial166 := by decide +kernel
+def trial167 : Wires := doubleHints 167
+theorem square167 : packed 14 18 cache14 cache18 trial167 := by decide +kernel
+def trial168 : Wires := doubleHints 168
+theorem square168 : packed 15 18 cache15 cache18 trial168 := by decide +kernel
+def trial169 : Wires := doubleHints 169
+theorem square169 : packed 16 18 cache16 cache18 trial169 := by decide +kernel
+def trial170 : Wires := doubleHints 170
+theorem square170 : packed 17 18 cache17 cache18 trial170 := by decide +kernel
+def trial171 : Wires := doubleHints 171
+theorem square171 : packed 0 19 cache0 cache19 trial171 := by decide +kernel
+def trial172 : Wires := doubleHints 172
+theorem square172 : packed 1 19 cache1 cache19 trial172 := by decide +kernel
+def trial173 : Wires := doubleHints 173
+theorem square173 : packed 2 19 cache2 cache19 trial173 := by decide +kernel
+def trial174 : Wires := doubleHints 174
+theorem square174 : packed 3 19 cache3 cache19 trial174 := by decide +kernel
+def trial175 : Wires := doubleHints 175
+theorem square175 : packed 4 19 cache4 cache19 trial175 := by decide +kernel
+def trial176 : Wires := doubleHints 176
+theorem square176 : packed 5 19 cache5 cache19 trial176 := by decide +kernel
+def trial177 : Wires := doubleHints 177
+theorem square177 : packed 6 19 cache6 cache19 trial177 := by decide +kernel
+def trial178 : Wires := doubleHints 178
+theorem square178 : packed 7 19 cache7 cache19 trial178 := by decide +kernel
+def trial179 : Wires := doubleHints 179
+theorem square179 : packed 8 19 cache8 cache19 trial179 := by decide +kernel
+def trial180 : Wires := doubleHints 180
+theorem square180 : packed 9 19 cache9 cache19 trial180 := by decide +kernel
+def trial181 : Wires := doubleHints 181
+theorem square181 : packed 10 19 cache10 cache19 trial181 := by decide +kernel
+def trial182 : Wires := doubleHints 182
+theorem square182 : packed 11 19 cache11 cache19 trial182 := by decide +kernel
+end FP.Three.Net

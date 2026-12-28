@@ -10,7 +10,42 @@ on $n_0(p)$ stated in the introduction. Its [LaTeX source](asymptotics/proof.tex
 compiles independently of the paper. From the repository root, run
 `latexmk -pdf -cd asymptotics/proof.tex`.
 
-## Running the checks
+## Lean formalization
+
+The [Lean 4 project](lean/) verifies the numerical assertions of
+Theorems 1.1 and 1.2 and the bounds on $n_0(p)$ in Corollary 1.3.
+This includes the finite F-nefness checks in characteristics 3, 5, 11
+and 13. The proofs assume the standard geometric facts used to compute
+intersections on $\overline{M}_{0,n}$ and on the families of curves.
+The numerical theorems below make no claim about nonlifting.
+
+| Result | Lean declaration |
+| --- | --- |
+| Theorem 1.1 | [`FP.Paper.Checked.theorem_1_1`](lean/compiled/Results.lean) |
+| Theorem 1.2 | [`FP.Paper.Checked.theorem_1_2`](lean/compiled/Odd.lean) |
+| Corollary 1.3 | [`FP.Paper.Checked.corollary_1_3`](lean/compiled/Results.lean) |
+| Logarithmic bound in the introduction | [`FP.Sample.logarithmic_bound`](lean/LogBound.lean) |
+
+Five finite computations use Lean’s `native_decide`, which also trusts
+the Lean compiler. The [audit report](lean/logs/compiled.log) lists the
+hypotheses and axiom dependencies of the three main results. The
+[project guide](lean/README.md) explains the scope of the kernel-only
+proofs and gives instructions for running individual checks.
+
+With Lean installed via Elan, Python 3.9 or later and a C++17 compiler,
+run the following from the repository root for the full verification.
+
+~~~sh
+cd lean
+lake exe cache get
+sh check.sh --compiled
+~~~
+
+The `lake` command fetches the pinned dependencies and the mathlib
+cache. The build regenerates large auxiliary files locally.
+The Python and C++ driver below runs independently of Lean.
+
+## Python and C++ checks
 
 Use Python 3.9 or later and a C++17 compiler such as GCC or Clang. Python
 uses only its standard library. The input data are included in the repository.

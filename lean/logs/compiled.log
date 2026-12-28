@@ -1,0 +1,80 @@
+Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Compiler-assisted extension. Staged local build with warnings as errors.
+We reused the verified finite computations, rebuilt Order11, Order13, Odd and Results,
+and reran the axiom audit in the repository layout.
+Closed Boolean decisions verified by native_decide
+compiled/FivePairRun.lean
+compiled/FiveSweepRun.lean
+compiled/Sweep11.lean
+compiled/Sweep13.lean
+compiled/ThreeRun.lean
+
+FP.Paper.Checked.theorem_1_1 {M : ℕ → ℕ → Space} (g : SmallGeometry M) :
+  (M 2 33).AtDegree (-2) ∧ (M 3 28).AtDegree (-4248000) ∧ (M 5 40).AtDegree (-96) ∧ (M 7 17).AtDegree (-1)
+FP.Paper.Checked.theorem_1_2 {F : Type} [Field F] [Fintype F] [DecidableEq F] {X : Space}
+  (g : PairedMap.SurfaceFacts X F) (hF : ringChar F ≠ 2) (hq : 11 ≤ Fintype.card F) :
+  X.AtDegree (-2 * (↑(Fintype.card F) + 1))
+FP.Paper.Checked.corollary_1_3 {M : ℕ → ℕ → Space} (g : SmallGeometry M)
+  (paired : (p : ℕ) → [inst : Fact (Nat.Prime p)] → 11 ≤ p → PairedMap.SurfaceFacts (M p (2 * (p + 1))) (ZMod p)) :
+  Bound M 2 33 ∧ Bound M 3 28 ∧ Bound M 5 40 ∧ Bound M 7 17 ∧ ∀ (p : ℕ), Nat.Prime p → 11 ≤ p → Bound M p (2 * (p + 1))
+'FP.Paper.Checked.theorem_1_1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Five.Compiled.passed._native.native_decide.ax_1_1,
+ Five.Sweep.passed._native.native_decide.ax_1_1,
+ Three.Fast.passed._native.native_decide.ax_1_1]
+'FP.Paper.Checked.theorem_1_2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Table.Residual.Crit11.allPairs._native.native_decide.ax_1_1,
+ Table.Residual.Crit13.allPairs13._native.native_decide.ax_1_1]
+'FP.Paper.Checked.corollary_1_3' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Five.Compiled.passed._native.native_decide.ax_1_1,
+ Five.Sweep.passed._native.native_decide.ax_1_1,
+ Three.Fast.passed._native.native_decide.ax_1_1,
+ Table.Residual.Crit11.allPairs._native.native_decide.ax_1_1,
+ Table.Residual.Crit13.allPairs13._native.native_decide.ax_1_1]
+
+Checked 592 declarations from 30 modules. Permitted axioms [propext,
+ Classical.choice,
+ Quot.sound,
+ FP.Three.Fast.passed._native.native_decide.ax_1_1,
+ FP.Five.Sweep.passed._native.native_decide.ax_1_1,
+ FP.Five.Compiled.passed._native.native_decide.ax_1_1,
+ FP.Table.Residual.Crit11.allPairs._native.native_decide.ax_1_1,
+ FP.Table.Residual.Crit13.allPairs13._native.native_decide.ax_1_1].
+
+Source SHA-256
+446ec09d889165993fb9829daf99a25b23ae60bc1741269eaf4974b1980a0563 compiled/Audit.lean
+8be8530a0d63229ca2c4404a4deae27da1e2fac97a6ae75a7ba14fc1fd55794e compiled/FiveBucket.lean
+3cefd0e3f6e4257c120214c9fc2158a33622f1e8bae4a7bb4cc24a80e373920e compiled/FiveComplete.lean
+7935fd3e9f508bed2d684b5d8cf011409b8a0881fd75cc84610f84ac693d2296 compiled/FivePair.lean
+201073a1c3ac7166a79d1fa9ff05f5bb8f1f066ff9307c55b64c2653dbb58367 compiled/FivePairBound.lean
+949ef3286fe8ac260748a312a31df95c03e4d051f8bb38bbdd370d0018435945 compiled/FivePairCheck.lean
+cc2df52640943756ed3732504e1ebded3fef896dfcdf284753926770e4b80f70 compiled/FivePairData.lean
+4aacbcf27f1bc17959917d665747bd1bcbb87b04feec22aeaed755ee46c6c36b compiled/FivePairFast.lean
+50d040c048172cc8a319bdcad2b29d36aca9c677dfe6f38cb0b01ea37fd31558 compiled/FivePairRun.lean
+5fcf83753d198448b552d94ca24988ca18a557ed44176d9517055c9b3f7b31aa compiled/FivePairSound.lean
+84b7a530163630b083bfdc40010dcec36723223d2d1a3a7857186929a723cfe0 compiled/FivePop.lean
+be5a7b3440e1f2cf336d2683ea4ac2cfdc7b89c7262671e480dfd53a87412c09 compiled/FivePopFast.lean
+d306b588c94304879d2095346d98b3f423d274b7ed3c0bc178fccc1165bc8567 compiled/FiveSweep.lean
+0b1555c75286067daf869107df8a0ba3435d82b65acddd4d930183458928090e compiled/FiveSweepCore.lean
+5f892db9aeb7ec96eff7c9d4023cab5f9df851be2a8bc701f8f5fc3f4ad5f6e8 compiled/FiveSweepEquiv.lean
+3977bfdfcba3d5d1aa14a123f97de55f62d96acdd6eda4702bf0eeb1dc5b75ce compiled/FiveSweepRun.lean
+adce228873da2e55c5938c598521b3dad478d36be35fac21431027f399390915 compiled/FiveSweepSound.lean
+e4ffaff95a7cc4ae73a54f2fbde0333413c3c85c1465b8bbab36f22f0b067201 compiled/FiveSweepTables.lean
+9565d92d91996ab3386bf66cde03607cd43a0cab044c962de2b7b99281f8bdf4 compiled/FiveTriple.lean
+14a5fe2c6498eb3161eb17e38ad0e42272cf6c22dcfb947dcaf0207240cf7ae7 compiled/Odd.lean
+85cfdc3dfb491fef5e18e639a2ca68a7652c92d0eed50ec093e2889eb1e5cc5f compiled/Order11.lean
+84a04a252b529fcb6124e148bc5aa8da1c61088e7f755adfa51ffe2a767e3447 compiled/Order13.lean
+b31b76870bfbd3e95d005c3cb8b4c149e8a59e6c80ccd114b4e43c4f033ff723 compiled/Results.lean
+ac6034bb6421278e1d15980614193c35753a809e7268098fc8d1f044d149f21f compiled/Sweep11.lean
+f8f2b0ad3df27dac6fb5c284f8005ed7c8eb3d00db89673e433b1b064950ece3 compiled/Sweep13.lean
+dac2bb294135296d8dccbc13ea072741597b7af114ba9f0fa4bf2712731c87e1 compiled/ThreeCheck.lean
+dc9dd930efe5e9bcb48df2cc48672c6134ba39860102a816b1869e1d8a5084c8 compiled/ThreeDictionary.lean
+4aeec11bafff88e99cbe5d1665eadeb3c85dde99f4aa4d2451ef275747af5119 compiled/ThreeImages.lean
+0c4cad7e65ee8ed29234fbd3d41a262bb974de4901bd74329f8adbee1b2706aa compiled/ThreeInputs.lean
+421eef56ff79f2d9f5830e3fca7283e727e84fdabfcb47419004e141486c0dd0 compiled/ThreeNative.lean
+71ba027464a4c496d02eaa333f8628efb8a72d87bd915b81db0aaaa5810c6e84 compiled/ThreeRun.lean

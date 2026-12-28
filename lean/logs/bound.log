@@ -1,0 +1,57 @@
+Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+PASS Binary.lean
+PASS Four.lean
+'FP.Four.cubic_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FP.Four.proposition_8_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Asymptotic.lean
+PASS Intersection.lean
+PASS Blocks.lean
+PASS Matching.lean
+PASS BinaryBase.lean
+PASS BinaryBounds.lean
+PASS BinaryPart.lean
+PASS BinaryError.lean
+PASS BinaryNear.lean
+PASS BinaryCharge.lean
+PASS BinaryLocal.lean
+PASS BinaryDifferent.lean
+PASS BinaryOrdinary.lean
+PASS BinarySame.lean
+PASS BinaryF.lean
+PASS Numerical.lean
+PASS Sample.lean
+PASS SampleEdges.lean
+PASS SampleClique.lean
+PASS SampleGraph.lean
+PASS SampleF.lean
+PASS LogBound.lean
+Checked 1322 declarations from 24 modules. Permitted axioms [propext, Classical.choice, Quot.sound].
+FP.Sample.logarithmic_bound {M : ℕ → ℕ → FP.Numerical.Space} {p : ℕ} [Fact (Nat.Prime p)]
+  (G : FP.Sample.StandardPairing M (ZMod p)) (hp : 140000000 ≤ p) :
+  FP.Numerical.Bound M p (2 * ⌈2 / 105e-4 ^ 2 * Real.log (420 * ↑p)⌉₊)
+'FP.Sample.logarithmic_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Source SHA-256
+8f01058e668e288ec09d949a4c7de20f136b1c2900a4470bf3878e84cc9cbc74 Asymptotic.lean
+5f3d061809df6705cff72c5138d71864e4f188e974274c431932920d8275cae0 Binary.lean
+dfbed159e41836d322773cfb7a7633b05354998b68295e16c15d17c0105216cf BinaryBase.lean
+d89a74925f92e6dad4bbf422b0604bf0820848b341a3f44e29787f8067cc80df BinaryBounds.lean
+5cf524d3fc5ce104c2074da7e0e68e70fdbbc62b93660cc2fa4a05aeea1448aa BinaryCharge.lean
+c4cd32675ae0f26f6a732d5749d78677f034002d2edbb5373e646b77602a9498 BinaryDifferent.lean
+6f9172af3cb86f50cb64524fa3896f56fb2e5a2e244ac43ceeccdca03b3047f8 BinaryError.lean
+2576181fa57933b2779e92b9d49256081cdf3feb9b4ce5424728254fbe31dbd3 BinaryF.lean
+8ac34d965d85d62fa4a82a75dec85b54195d32f09f096372b39de630c66f104a BinaryLocal.lean
+640443fcf34b6662b03e653252b573de1d39168578c853083cdf2a059430ac68 BinaryNear.lean
+bc89999e625824858588740ade9cff2757c615b58d763bc73ca04f01f3e283de BinaryOrdinary.lean
+0e26a3a1c02196e0eb31ffd5790f2da4e96b50b19ab7b35fe27d7431b62081ca BinaryPart.lean
+2744699c8bf852b67ffbfd09c002b5e18e08dcd9c573eaa5938bfccb4df6de5d BinarySame.lean
+333d5024f2ec5549eaacf635235bb87157a86b0b9dc0b20e5db410d08aa819ec Blocks.lean
+1a71ce1fe7dfb932e5160f3434b32458a495283744a9ba7ee5b35001a58f3d3f Four.lean
+71014e6f70863ac92fbc11e4c017da01775495c0412f484f980e9c3d03c8dc27 Intersection.lean
+cfcf7ff036cc251ddf4f611e4f51d3afacf4ce79a96f95a23fad8a5e4a168ec7 LogBound.lean
+488bb79c205707f95c97263fcbd70aedc57fbc5671372c7691f0e3dc6a334128 Matching.lean
+24cf9faadcbe4c62fb76d56592067734dcce4deeb248de0866f9078445555c3e Numerical.lean
+52f9b8877651afc4953b027c86c982fa71dce6644c1ec834ff2dbe33e35f75e0 Sample.lean
+b5b63e979ce3351af33fdb38fffe013929fc22979bfc92e2ccd4f093050a6a5f SampleClique.lean
+99a6ed04c40f20fdbd12ba2687087f4d9d71f5239e631bbe65dc4192ad6ff8a0 SampleEdges.lean
+0076ce4d45ca8a437f4cc56fb232842fd82d8357f8bbd80eaa67ae3369aaf20b SampleF.lean
+ca05be77e587bd3b20fa24cfaabd8a3771885a6cf9b6709055d8183bc6b708f2 SampleGraph.lean

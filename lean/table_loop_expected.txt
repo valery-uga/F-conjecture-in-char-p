@@ -1,0 +1,12 @@
+q=11 n=24 M=36 orbits=3412
+elementary_squares=472578 additive_cube_pairs=32768
+zero evaluations=108589691 minimum=0 maximum=12 tight=12473053 residual=19080
+one evaluations=1795147 minimum=0 maximum=3 tight=249032 residual=256
+nested evaluations=127636 minimum=0 maximum=74 tight=20870 residual=0
+cross evaluations=3506696 minimum=0 maximum=0 tight=3506696 residual=0
+q=13 n=28 M=18 orbits=31882
+elementary_squares=6031775 additive_cube_pairs=131072
+zero evaluations=10455165675 minimum=0 maximum=6 tight=1697268602 residual=67955
+one evaluations=263522239 minimum=0 maximum=3 tight=37059270 residual=3324
+nested evaluations=20962210 minimum=0 maximum=38 tight=2009612 residual=2286
+cross evaluations=33729224 minimum=0 maximum=0 tight=33729224 residual=0

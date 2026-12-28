@@ -1,0 +1,11 @@
+import FiveVerifyFast
+
+namespace FP.Five.Verify.Batch
+set_option maxHeartbeats 20000000
+set_option maxRecDepth 12000
+
+def p3 : Packet := fivePacket "five_verify_0_72_36_36.bin"
+theorem batch3 : Rectangle 0 72 36 36 :=
+  check (p := p3) (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+
+end FP.Five.Verify.Batch
