@@ -17,14 +17,15 @@ the paper. The proof statements are now in Supplement B.
 | Supplement B | Earlier reference | Result |
 | --- | --- | --- |
 | Proposition B.1 and Corollary B.2 | Proposition 3.5 and Corollary 3.6 | Projection criterion and automatic signs |
-| Proposition B.3 and Corollary B.4 | Proposition 4.2 and Corollary 4.3 | Characteristic two and the numerical ray |
+| Proposition B.3 and Corollary B.4 | Proposition 4.2 and Corollary 4.3 | Characteristic two and proportional boundary intersection numbers |
 | (B.1) and (B.2) | (4.4) and (4.5) | Differences and bracket identities |
 | Theorem B.5 | Nonlifting in Theorem 5.1 | The 27 finite marks, with or without the mark at infinity |
 | Lemma B.6 and (B.3)–(B.4) | Lemma 5.3 and (5.5)–(5.6) | Evaluation map, error vector and ranks |
 
 ## Paired power curves and their projections
 
-For odd $q$, retain $m\ge 8$ pairs. The [separation argument](../lean/ProjectLiftSigns.lean)
+Let $q\ge 7$ be an odd prime power and retain $m\ge 8$ pairs.
+The [separation argument](../lean/ProjectLiftSigns.lean)
 uses either the sign condition of Proposition B.1 or the numerical
 criterion $m>(q+1)/2$ of Corollary B.2.
 
@@ -63,12 +64,16 @@ the incidences (`row_check`), proves the bracket identities (`triangle`),
 and verifies cancellation up to sign $-1$ in their product (`sign_check`).
 The theorem `obstruction` derives $2=0$ in the deformation ring from
 `Boundary` and `Sections`. These describe boundary pullbacks, cross-ratio
-divisors, line bundles, sections and evaluations. The theorems `no_lift`
-and `no_ray` give the contradictions in Corollary B.4 for a lift and for
-a curve on the same numerical ray in characteristic different from two.
-The ray argument assumes that the curve lies in a boundary divisor with
-the prescribed disjointness or supplies the required geometric data
-after normalization.
+divisors, line bundles, sections and evaluations.
+
+For Corollary B.4, `no_lift` gives the obstruction to lifting even
+after a finite cover. Over an algebraically closed field of characteristic
+different from two, `no_ray` gives the contradiction for an integral
+curve in $\overline M_{0,33}$ whose boundary intersection numbers are
+positively proportional to those of $\widetilde f_{\ast}[\mathbf P^1]$.
+The argument assumes that the curve lies in a boundary divisor with
+the prescribed disjointness or that its normalization supplies the
+required geometric data.
 
 ## Characteristic three
 

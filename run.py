@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run the independent checks for fp.tex from any working directory."""
+"""Run the independent checks for fp2.tex and Supplements A and B from any working directory."""
 import argparse
 import os
 from pathlib import Path
