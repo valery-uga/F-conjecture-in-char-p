@@ -159,8 +159,7 @@ Cost degree(){
 
 vector<Entry> centers;
 Cost minimum[28],maximum[28];
-Cost error_bound(){
-    Cost lip=0;
+Cost descent_bound(){
     array<Cost,27> sigma={};
     fill(minimum,minimum+28,W);
     for(auto a:data_set){
@@ -171,7 +170,6 @@ Cost error_bound(){
         Cost gap=W;
         for(int i=0;i<27;i++)gap=min(gap,value(x^bit(i))+w-a.r);
         if(nlabels==28)gap=min(gap,value(finite^x)+tau-a.r);
-        lip=max(lip,-gap);
         if(x&&x!=full_mask&&gap>gamma)centers.push_back(a);
         // Finite elementary squares and their complements.
         for(Mask y=x;y;y&=y-1){
@@ -189,16 +187,19 @@ Cost error_bound(){
             }
         }
     }
-    Cost eps=accumulate(sigma.begin(),sigma.end(),Cost(0));
+    // In Lemma 5.2 the two marginal errors use disjoint intervals of
+    // cardinalities, so together they cost at most one sum of sigma[k].
+    Cost total_sigma=accumulate(sigma.begin(),sigma.end(),Cost(0));
+    Cost step_loss=gamma+total_sigma;
     int steps=int((2*W)/(3*(w-gamma)));
     if(nlabels==28)steps=2*steps+2;
-    cout<<"Lipschitz error "<<lip<<", sum of elementary errors "<<eps
+    cout<<"Sum of elementary errors "<<total_sigma<<", loss per step at most "<<step_loss
         <<", descent steps at most "<<steps<<"\n";
     cout<<"Nonempty center orbits "<<centers.size()<<"\n";
     sort(centers.begin(),centers.end(),[](Entry a,Entry b){
         return a.r<b.r||(a.r==b.r&&a.x<b.x);
     });
-    return steps*(lip+eps+gamma);
+    return steps*step_loss;
 }
 
 Cost check_pairs(){
@@ -242,7 +243,7 @@ Cost check_pairs(){
         }
     }
     cout<<"Pairs "<<pairs<<", third costs "<<third_costs<<", full tests "<<flag_tests<<"\n";
-    cout<<"Largest pair deficit "<<worst<<"\n";
+    cout<<"Largest pair defect "<<worst<<"\n";
     return worst;
 }
 
@@ -250,9 +251,11 @@ int main(int argc,char** argv){
     symmetry();
     read_data(argc>1?argv[1]:"weights.txt");
     Cost final_degree=degree();
-    Cost error=error_bound();
-    error+=check_pairs();
-    cout<<"Error bound "<<error<<", correction "<<correction
+    Cost bound=descent_bound();
+    bound+=check_pairs();
+    cout<<"Defect bound "<<bound<<", correction "<<correction
+        <<", minimum F-degree at least "<<correction-bound
         <<", final degree "<<final_degree<<endl;
-    assert(error<=correction&&final_degree<0);
+    if(nlabels==28)assert(bound<=31107); // Lemma 5.2
+    assert(bound<=correction&&final_degree<0);
 }

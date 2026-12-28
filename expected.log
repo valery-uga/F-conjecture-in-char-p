@@ -13,11 +13,11 @@ Matched all six orbits, reversing exactly one.
 [p3/verify.cpp]
 Label count 28, group order 2106, orbit count 64200
 Block cost 2633951730, initial degree -15000000
-Lipschitz error 11, sum of elementary errors 265, descent steps at most 38
+Sum of elementary errors 265, loss per step at most 815, descent steps at most 38
 Nonempty center orbits 32768
 Pairs 1566926901, third costs 1170214172, full tests 63207141
-Largest pair deficit 137
-Error bound 31525, correction 32000, final degree -4248000
+Largest pair defect 137
+Defect bound 31107, correction 32000, minimum F-degree at least 893, final degree -4248000
 [p3/nonlift.py]
 702 rows, 513 columns, rank 488
 702 rows, 524 columns, rank 499

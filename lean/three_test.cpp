@@ -1,4 +1,4 @@
-// Independent evaluator for FP.Three.Tests and FP.Three.Pairs.
+// Independent evaluator for FP.Three.SquareTests and FP.Three.Pairs.
 // c++ -std=c++17 -O3 three_test.cpp -o /tmp/three_test && /tmp/three_test
 // Run from lean. The full 27-bit lookup occupies 256 MiB.
 // Every semilinear map is tested, including repetitions in short orbits.
@@ -112,11 +112,14 @@ void read(const char* path) {
 
 void verify() {
     std::vector<Row> active;
-    Cost lip=0;
+    constexpr Cost threshold=550, correction=32000;
+    require(cost(0)==0 && cost(all)==tau,"empty set or extra mark");
+    for(int i=0;i<27;++i) require(cost(Mask(1)<<i)==w,"finite singleton");
     int64_t finite=0,mixed=0;
     std::array<Cost,27> levels{};
     for(Row r=0;r<entries.size();++r) {
         auto [x,p,d]=entries[r];
+        require(p<=std::min(d*w,W-d*w),"weight bound");
         Cost gap=cost(all^x)+tau-p;
         for (int i=0;i<27;++i) {
             Mask xi=x^(Mask(1)<<i);
@@ -134,14 +137,15 @@ void verify() {
                 if(square>sigma[d-2]) throw std::runtime_error("Tests.finite");
             }
         }
-        lip=std::max(lip,-gap);
-        if(gap < -11) throw std::runtime_error("Tests.lip");
-        if(x && gap>550) active.push_back(r);
+        if(x && gap>threshold) active.push_back(r);
     }
-    for(int j=0;j<27;++j) require(
-        std::max(levels[j],levels[26-j])==sigma[j],"different square maximum");
-    std::cout<<entries.size()*28<<" edges with maximum error "<<lip<<", "
-        <<finite<<" finite and "<<mixed<<" mixed squares, "
+    Cost total=0;
+    for(int j=0;j<27;++j) {
+        Cost maximum=std::max(levels[j],levels[26-j]);
+        require(maximum==sigma[j],"different square maximum");
+        total+=maximum;
+    }
+    std::cout<<finite<<" finite and "<<mixed<<" mixed squares, "
         <<active.size()<<" active rows.\n"<<std::flush;
 
     std::sort(active.begin(),active.end(),[](Row i, Row j){
@@ -186,6 +190,14 @@ void verify() {
              <<distinct<<" distinct within pairs). All deficits evaluated, maximum "<<worst<<".\n"
              <<second<<" would pass the cardinality filter, "<<full
              <<" would pass both filters, maximum "<<screenedWorst<<".\n";
+    // Lemma 5.2 uses the sum of the square errors only once per move.
+    const Cost finite_moves=2*W/(3*(w-threshold));
+    const Cost moves=2*finite_moves+2;
+    const Cost bound=std::max(Cost(0),worst)+moves*(threshold+total);
+    require(total==265 && worst==137 && bound==31107,"Lemma 5.2");
+    std::cout<<"Defect bound "<<worst<<" + "<<moves<<" * ("<<threshold
+             <<" + "<<total<<") = "<<bound<<", F-degree at least "
+             <<correction-bound<<".\n";
 }
 }
 int main(int argc,char** argv) {

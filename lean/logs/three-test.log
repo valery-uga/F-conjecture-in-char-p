@@ -1,4 +1,5 @@
 Covered 134217728 masks with 64200 rows and 2106 maps.
-1797600 edges with maximum error 11, 5636112 finite and 866700 mixed squares, 32768 active rows.
+5636112 finite and 866700 mixed squares, 32768 active rows.
 752403 ordered pairs of rows, 1584560718 group images (1566926901 distinct within pairs). All deficits evaluated, maximum 137.
 1185317636 would pass the cardinality filter, 64349525 would pass both filters, maximum 137.
+Defect bound 137 + 38 * (550 + 265) = 31107, F-degree at least 893.

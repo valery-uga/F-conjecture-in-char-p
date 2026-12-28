@@ -27,10 +27,8 @@ sometimes by a different argument.
   [the Python program](p2/sign.py).
 - In characteristic three, [ThreeNative](lean/compiled/ThreeNative.lean)
   verifies the pair bound (5.4). The [descent proof](lean/Descent.lean)
-  combines the two errors at each step and gives
-  $137+38(550+265)=31{,}107$, strengthening Lemma 5.2. It does not
-  require the exact values of $\lambda$ and $\sigma$ computed by
-  [the C++ program](p3/verify.cpp).
+  combines the two errors at each step to prove the defect bound
+  $31{,}107$ of Lemma 5.2 (`FP.Descent.four_flagsOfSquares`).
 - [Rank](lean/Rank.lean) verifies the ranks 499 and 500 used in the proof
   of Lemma 5.3. [RankExtension](lean/RankExtension.lean) treats extension
   of the ground field.
@@ -163,8 +161,7 @@ $$
 Translation by the span of $1,\theta$ minimizes the low nine bits, with
 ties broken by the least translation code. The program checks the orbit
 assignment of all $64\cdot 2^{18}$ resulting masks. Single-label changes
-give $\lambda=11$ and identify the $\gamma$-centers for $\gamma=550$.
-Second differences give
+identify the $\gamma$-centers for $\gamma=550$. Second differences give
 $\sum_k\sigma_k=265$. Complementation exchanges base sizes $k$ and $26-k$.
 
 The program orders the 32,768 orbits of nonempty proper $\gamma$-centers
@@ -173,9 +170,22 @@ $h(X)+2h(Y)<\omega(V)$, where $\omega(V)=27w+\tau$. Of the
 1,566,926,901 pairs, the bounds by subset size leave 1,170,214,172 for
 which the program looks up $h(X\triangle Y)$. After this lookup,
 63,207,141 pairs require evaluation of the four positive terms in (5.4).
-The largest defect is 137, giving the bound $137+38(11+550+265)=31{,}525$
-in Lemma 5.2.
-Subtracting $c$ changes the degree from −15,000,000 to −4,248,000.
+The largest defect among these pairs is 137.
+
+When label $i$ moves from $A$ to $C$, put $A'=A\setminus\{i\}$.
+By symmetry we can apply (5.3) to the first and last inclusions in
+the chain $\emptyset\subseteq A'\subseteq A'D\subseteq A'BD$.
+The two sums use disjoint ranges of cardinalities, so together they
+contribute at most $\sigma=265$. Each move decreases the defect by at
+most $\gamma+\sigma=815$. With at most 38 moves, Lemma 5.2 gives the bound
+
+$$
+137+38(550+265)=31{,}107.
+$$
+
+Subtracting $c=32{,}000$ on nonempty proper subsets gives F-degree at
+least $32{,}000-31{,}107=893$ and changes the degree on the constructed
+curve from −15,000,000 to −4,248,000.
 
 [`p3/nonlift.py`](p3/nonlift.py) constructs the matrix of Lemma 5.3 over
 $\mathbf F_{27}$ from (5.1) and (5.6). Its 702 rows are indexed by triples
