@@ -67,10 +67,10 @@
 \begin{document}
 \maketitle
 
-This supplement proves the bound on $n_0(p)$ stated in the introduction
-to \emph{Counterexamples to the F-conjecture in positive characteristic}.
-We use the notation of that paper. References with a numerical prefix
-are to the paper and those with prefix A are internal.
+This supplement proves the logarithmic bound on $n_0(p)$ in Remark~1.4(2)
+of \emph{Counterexamples to the F-conjecture in positive characteristic}.
+We use the notation and numbering of the paper (\texttt{fp2.tex}).
+References with prefix A are internal.
 
 \section{Projections of the paired power curves}
 
@@ -162,7 +162,7 @@ center, at a block $Z$&$1+\mu(I\symd Z)$&$\theta+\lambda\sum_{E\in\cE}v_Z^E(I)$\
 \bottomrule
 \end{tabular}
 \end{center}
-As in \S8.2.1, we identify the center entries of $I$ at $Z$ and
+As in \S8.1.1, we identify the center entries of $I$ at $Z$ and
 of $I\cc$ at $Z\cc$. An entry is \emph{retained} if its cost exceeds the minimal cost of
 an entry of the same split by at most $\rho$. Define
 \begin{equation}\label{asym:binh}
@@ -335,9 +335,9 @@ The divisor $D_h$ is F-nef.
 \end{proposition}
 
 Fix a partition into flags $A,B,C,D$. For each pair split choose a retained
-entry attaining the minimum in \eqref{asym:binh}. We use the notation of
-\S8.2.2 for the total costs and corrections of the pair and flag
-entries. We choose the flag entries separately in each case.
+entry attaining the minimum in \eqref{asym:binh}. For the pair and flag entries
+we use the notation of \S8.1.2 for the total costs and of Lemma~8.6(2)
+for the total corrections. We choose the flag entries separately in each case.
 
 \begin{lemma}\label{asym:binprinciple}
 Suppose that $c_{\rm pairs}-c_{\rm flags}+\rho>\gamma_{\rm pairs}$. Then \textup{(2.3)} holds if
@@ -499,7 +499,7 @@ The two claims give \eqref{asym:bingoal}, the constants $\theta$ canceling.
 Take the center entries of $AB$ at $Z$ and $AC$ at $W$, with $Z,W$ of
 different directions, and the ordinary entry at $BC$. For the flags take
 the four ordinary entries, so that $c_{\rm flags}=4$. The four cells
-$R,S,P,Q$ of \S8.2.4 now all belong to $\cE$.
+$R,S,P,Q$ of \S8.1.2 now all belong to $\cE$.
 Every label lies in at least as many of the sets $AB\symd Z$, $AC\symd W$, $BC$ as of
 $Z\symd W$ (zero or one), and the difference is $0$ or $2$. Let $J$ be the set of labels for
 which it is $2$, and $\eps=\mu(J)$. Since $\mu(Z\symd W)=4-2\mu(R)\ge2-2\beta$,
@@ -625,9 +625,9 @@ conditions gives
 Complete sums over the projective line of forms vanish for $\#J=2$, by the
 ratio argument. For $\#J=4$ the four zeroes are distinct. Send three of them
 to $0,1,\infty$ by a projective change of coordinates. Up to sign the sum
-is the cubic sum of Lemma~8.3, since a change of representative
-multiplies the product of the four forms by a fourth power. Taking
-$r=\lceil\sqrt q\rceil$ in that lemma bounds its absolute value by
+is the cubic sum of Lemma~8.14, since a change of representative
+multiplies the product of the four forms by a fourth power. Applying
+that lemma with the integer $r=\lceil\sqrt q\rceil$ bounds the absolute value of the sum by
 $q/r+r<2\sqrt q+1$. Omitting the other zeroes costs at most $j-\#J$ in
 each sum, proving \eqref{asym:mean}, where we used $\sqrt q>11\,800$.
 
@@ -690,7 +690,7 @@ $\binom Qj\le Q q^{j-1}$ and $q^{1/5}>40$, we conclude that
 
 \subsubsection{The condition for nonlifting}
 Let $H$ be the indicator of failure of the sign condition of
-Proposition~3.4. As observed after that proposition,
+Proposition~3.5. As in the proof of Corollary~3.6,
 for each $t\in\bP^1(\bF_{q^2})\setminus\bP^1(\bF_q)$ exactly half the
 projective forms give each sign of $\qc_{q^2}(L(t))$.
 The probability that all sampled forms
@@ -713,7 +713,7 @@ The sections are distinct and there is no total collision, since the two
 members of a pair agree only at the zero of their form. Let
 $f\colon\bP^1\to\oM_{0,n}$ be the resulting map. By
 Proposition~2.2 and Lemma~\ref{asym:binbasic}, the first
-term in \textup{(2.4)} is $4d$ and every recorded set $Y$ contributes
+term in \textup{(2.6)} is $4d$ and every recorded set $Y$ contributes
 $h(Y)-\mu(Y)\le0$. This includes all contacts at the omitted parameters.
 At each retained parameter both complementary blocks are recorded, each
 contributing at most $1-\theta-2$. Consequently
@@ -722,7 +722,7 @@ contributing at most $1-\theta-2$. Consequently
 \]
 By Proposition~\ref{asym:binfnef} and Corollary~2.3 this
 gives a counterexample, with integral divisor $10^4n D_h$. Since $H=0$,
-Proposition~3.4 gives the assertion about lifting.
+Proposition~3.5 gives the assertion about lifting.
 \end{proof}
 
 \end{document}

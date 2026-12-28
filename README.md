@@ -1,12 +1,13 @@
 # Counterexamples to the F-conjecture in positive characteristic
 
 This repository contains the computer verifications for Valery Alexeev’s paper
-*Counterexamples to the F-conjecture in positive characteristic*. The programs
-check the finite calculations in Sections 4–8 and in the supplement. The coefficient tables
-and the lists of centers are part of the definitions of the divisors.
+*Counterexamples to the F-conjecture in positive characteristic*. References
+to the paper follow the numbering in `fp2.tex`. The programs check the finite
+calculations in Sections 4–8 and in the supplement. The coefficient tables
+and lists of centers are part of the definitions of the divisors.
 
 The [supplement (PDF)](asymptotics/proof.pdf) proves the logarithmic bound
-on $n_0(p)$ stated in the introduction. Its [LaTeX source](asymptotics/proof.tex)
+on $n_0(p)$ in Remark 1.4(2). Its [LaTeX source](asymptotics/proof.tex)
 compiles independently of the paper. From the repository root, run
 `latexmk -pdf -cd asymptotics/proof.tex`.
 
@@ -17,14 +18,34 @@ Theorems 1.1 and 1.2 and the bounds on $n_0(p)$ in Corollary 1.3.
 This includes the finite F-nefness checks in characteristics 3, 5, 11
 and 13. The proofs assume the standard geometric facts used to compute
 intersections on $\overline{M}_{0,n}$ and on the families of curves.
-The numerical theorems below make no claim about nonlifting.
+For Table 1 of the paper, Lean verifies the numerical conclusions,
+sometimes by a different argument.
+
+- In characteristic two, [Obstruction](lean/Obstruction.lean) checks the
+  sign cancellation in the product of the 42 translates of (4.5)
+  directly. The six-row table in Proposition 4.2 is checked by
+  [the Python program](p2/sign.py).
+- In characteristic three, [ThreeNative](lean/compiled/ThreeNative.lean)
+  verifies the pair bound (5.4). The [descent proof](lean/Descent.lean)
+  combines the two errors at each step and gives
+  $137+38(550+265)=31{,}107$, strengthening Lemma 5.2. It does not
+  require the exact values of $\lambda$ and $\sigma$ computed by
+  [the C++ program](p3/verify.cpp).
+- [Rank](lean/Rank.lean) verifies the ranks 499 and 500 used in the proof
+  of Lemma 5.3. [RankExtension](lean/RankExtension.lean) treats extension
+  of the ground field.
+
+The sign and rank checks are ingredients of the nonlifting arguments.
+The geometric proofs of nonlifting have not been formalized in full.
+The [Lean guide](lean/README.md) describes the additional hypotheses
+in the formalized parts of those proofs.
 
 | Result | Lean declaration |
 | --- | --- |
 | Theorem 1.1 | [`FP.Paper.Checked.theorem_1_1`](lean/compiled/Results.lean) |
 | Theorem 1.2 | [`FP.Paper.Checked.theorem_1_2`](lean/compiled/Odd.lean) |
 | Corollary 1.3 | [`FP.Paper.Checked.corollary_1_3`](lean/compiled/Results.lean) |
-| Logarithmic bound in the introduction | [`FP.Sample.logarithmic_bound`](lean/LogBound.lean) |
+| Remark 1.4(2) | [`FP.Sample.logarithmic_bound`](lean/LogBound.lean) |
 
 Five finite computations use Lean’s `native_decide`, which also trusts
 the Lean compiler. The [audit report](lean/logs/compiled.log) lists the
@@ -99,8 +120,8 @@ to the subset.
 
 ### §4. Characteristic two
 
-[`p2/check.py`](p2/check.py) reads [`centers.txt`](p2/centers.txt) down the
-left half of the table in §4.2 and then down the right half. Each row gives
+[`p2/check.py`](p2/check.py) reads [`centers.txt`](p2/centers.txt) in the
+order of the table in §4.2, from top to bottom. Each row gives
 the mask, radius, cardinality and orbit size. The program constructs the
 5,376 permutations of the finite labels and the 13 orbits. It checks that
 the blocks together with two copies of each group contain every pair of
@@ -129,19 +150,31 @@ Use the side of each split omitting the extra mark. The header of
 number of orbits. Each remaining row gives the least mask in an orbit and
 its value of $h$ **before** subtracting $c=32,000$.
 
+The failure of submodularity in §5.2 can be read directly from four rows.
+The masks of $X$ and $Y$ are 559 and 685, so those of $X\cap Y$ and
+$X\cup Y$ are 557 and 687. The table gives
+
+$$
+h(X\cap Y)+h(X\cup Y)-h(X)-h(Y)
+=1867866050+2615012465-2241439260-2241439252=3.
+$$
+
 [`p3/verify.cpp`](p3/verify.cpp) expands the 64,200 orbits for Lemma 5.2.
 Translation by the span of $1,\theta$ minimizes the low nine bits, with
 ties broken by the least translation code. The program checks the orbit
 assignment of all $64\cdot 2^{18}$ resulting masks. Single-label changes
-give $\lambda=11$ and the centers. Second differences give
+give $\lambda=11$ and identify the $\gamma$-centers for $\gamma=550$.
+Second differences give
 $\sum_k\sigma_k=265$. Complementation exchanges base sizes $k$ and $26-k$.
 
-The program orders the 32,768 nonempty center orbits by $h$ and then by
-their least masks. It tests pairs satisfying $h(X)+2h(Y)<W$. Of the
+The program orders the 32,768 orbits of nonempty proper $\gamma$-centers
+by $h$ and then by their least masks. It tests pairs satisfying
+$h(X)+2h(Y)<\omega(V)$, where $\omega(V)=27w+\tau$. Of the
 1,566,926,901 pairs, the bounds by subset size leave 1,170,214,172 for
 which the program looks up $h(X\triangle Y)$. After this lookup,
 63,207,141 pairs require evaluation of the four positive terms in (5.4).
-The largest deficit is 137, giving the bound 31,525 in Lemma 5.2.
+The largest defect is 137, giving the bound $137+38(11+550+265)=31{,}525$
+in Lemma 5.2.
 Subtracting $c$ changes the degree from −15,000,000 to −4,248,000.
 
 [`p3/nonlift.py`](p3/nonlift.py) constructs the matrix of Lemma 5.3 over
@@ -202,10 +235,12 @@ remaining orders use the following checks.
 
 - [`odd/q25.py`](odd/q25.py) and [`odd/q17.py`](odd/q17.py) construct the
   weighted families and check the applicable incidences (C1)–(C5) of
-  Proposition 8.19. Simultaneous complementation reduces the tests to
+  Proposition 8.20. The corresponding [Lean declarations](lean/IncidenceProposition.lean)
+  retain the earlier names `proposition_8_19_25` and `proposition_8_19_17`.
+  Simultaneous complementation reduces the tests to
   pairs with at least one small center. They also check the local
-  inequalities for sets crossing nested centers in Lemma 8.12 and the
-  bounds and necessary conditions in Lemma 8.14. The values of $M$ are
+  inequalities for sets crossing nested centers in Lemma 8.9 and the
+  bounds and necessary conditions in Lemma 8.10. The values of $M$ are
   15,611,703 and 183,746,885,511, and the degrees are −52 and −36.
   In the output of `q17.py`, `T` denotes the 4,896 sets in $\mathcal L$.
   The full family $\mathcal T$ in §8.3 contains $612+612+4896=6120$ sets.
@@ -215,9 +250,10 @@ remaining orders use the following checks.
   corrections in order of increasing least orbit mask, as in §8.4.
 - [`odd/q11.cpp`](odd/q11.cpp) and [`odd/q13.cpp`](odd/q13.cpp) expand
   3,412 and 31,882 orbits, check the symmetry reductions and evaluate
-  the F-inequalities for the four types of partitions in Theorem 8.21.
-  The four `Checks` lines follow cases (a)–(d) in that order. The degrees
-  are −24 and −28.
+  the F-inequalities in the proof of Theorem 8.21. The four `Checks`
+  lines follow families (a)–(d) of Proposition 8.4(2) in that order.
+  These families cover all critical partitions and also include some
+  noncritical ones. The degrees are −24 and −28.
 
 ### Supplement. Logarithmic bound
 
