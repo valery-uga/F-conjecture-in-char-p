@@ -1,0 +1,702 @@
+\documentclass{amsart}
+\usepackage{amssymb,mathtools,booktabs,array,enumitem,xcolor}
+
+\definecolor{LinkBlue}{HTML}{1F4E79}
+\definecolor{CiteWine}{HTML}{7A1E3A}
+\definecolor{UrlTeal}{HTML}{006D77}
+\usepackage[
+  colorlinks=true,
+  linkcolor=LinkBlue,
+  citecolor=CiteWine,
+  urlcolor=UrlTeal,
+  bookmarksnumbered=true,
+  bookmarksopen=true,
+  unicode=true
+]{hyperref}
+\hypersetup{
+  pdftitle={Nonlifting of the counterexamples to the F-conjecture},
+  pdfauthor={Valery Alexeev}
+}
+
+\setlist{itemsep=2pt,topsep=4pt}
+\setlength{\emergencystretch}{1.5em}
+\renewcommand{\thesection}{B}
+\numberwithin{equation}{section}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\newcommand{\cA}{{\mathcal A}}
+\newcommand{\cL}{{\mathcal L}}
+\newcommand{\cO}{{\mathcal O}}
+\newcommand{\bF}{{\mathbb F}}
+\newcommand{\bP}{{\mathbb P}}
+\newcommand{\bZ}{{\mathbb Z}}
+\newcommand{\oM}{{\overline M}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\qc}{\eta}
+\newcommand{\kk}{\kappa}
+\newcommand{\Lam}{\Lambda}
+\newcommand{\file}[1]{{\tt #1}}
+
+\title[Nonlifting of the counterexamples]{Nonlifting of the counterexamples\\ to the F-conjecture}
+\author{Valery Alexeev}
+\date{December 28, 2026}
+
+\begin{document}
+\maketitle
+
+This supplement proves the nonlifting assertion in the introduction
+to \emph{Counterexamples to the F-conjecture in positive characteristic}.
+References with prefix B are internal. Other numbered references are
+to the paper.
+
+\section{Nonlifting after finite covers}
+
+None of the maps constructed in Theorems~1.1 and~1.2 of the paper
+lifts to characteristic zero, even after a finite cover of the source.
+For the full paired power curves $f_q$ with $q\ge7$ odd we prove more.
+No positive multiple of the image cycle is a specialization of an
+effective curve in characteristic zero.
+
+For a finite set of labels $V$ write $\oM_{0,V}$ for the moduli space
+of stable rational curves marked by $V$, and $\delta_I$ for the
+boundary divisor of the split $I\mid V\setminus I$.
+Let $k$ be an algebraically closed field of characteristic $p>0$. By a
+\emph{lifting} of a map $f\colon C\to\oM_{0,V}$ from a smooth complete
+connected curve over $k$ we mean a proper flat curve over a discrete
+valuation ring $R$ of mixed characteristic $(0,p)$ with residue field $k$,
+together with a map to $\oM_{0,V,R}$ inducing $f$ on the special fiber.
+We allow extension of the residue field. A lifting after a finite cover
+means a lifting of $f\circ\nu$ for a finite surjective map
+$\nu\colon B\to C$ from a smooth complete connected curve, possibly
+inseparable. Forgetting marks commutes with lifting. Moreover, if $f$
+misses a boundary divisor, any lifting misses the corresponding relative
+divisor, since its inverse image is proper over $R$ with empty special
+fiber.
+
+\subsection{Paired power curves and their projections}\label{projlift:subsection}
+Let $q\ge7$ be an odd prime power. Put $d=(q-1)/2$,
+$\kk=d+1=(q+1)/2$ and $\Lam=\bF_q S\oplus\bF_q T$.
+The paired power curve $f_q$ of Section~3 is defined by the sections
+$\pm L^d$ of $\cO_{\bP^1}(d)$, one pair for each projective class of
+nonzero forms $L\in\Lam$. We give a criterion for nonlifting after
+retaining any $m\ge8$ of these pairs.
+
+Write $\qc_{q^2}$ for the quadratic character of $\bF_{q^2}$.
+For a projective point $t$ we evaluate the forms on a common vector
+representative of $t$. Rescaling it multiplies all nonzero character
+values by the same sign.
+
+\begin{proposition}\label{prop:projectlift}
+Let $L_i=a_iS+b_iT$, $1\le i\le m$, be
+pairwise nonproportional forms over $\bF_q$, with $m\ge8$. Suppose that for every
+$t\in\bP^1(\bF_{q^2})\setminus\bP^1(\bF_q)$ the values $\qc_{q^2}(L_i(t))$
+take both signs. Let $C_0$ be the image in $\oM_{0,2m}$ of the curve given by
+the sections $\pm L_i^d$. No effective curve in characteristic zero
+specializes over a discrete valuation ring to a positive multiple of $C_0$ as a
+cycle. In particular, the map does not lift even after a finite cover.
+\end{proposition}
+
+\begin{corollary}\label{cor:nolift}
+In Proposition~\ref{prop:projectlift} the hypothesis on the signs holds automatically
+if $m>\kk$. In particular, for every odd $q\ge7$ the full curve $f_q$ does not lift
+to characteristic zero, even after a finite cover.
+\end{corollary}
+
+\begin{proof}
+For $t\in\bP^1(\bF_{q^2})\setminus\bP^1(\bF_q)$, evaluation
+at $t$ identifies $\Lam$ with $\bF_{q^2}$ over $\bF_q$. Since every element of
+$\bF_q^\times$ is a square in $\bF_{q^2}^\times$, the two signs occur on
+$\kk$ projective classes each. The full curve $f_q$ has $m=q+1$ pairs, and
+$q+1>\kk$ and $q+1\ge8$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:projectlift}]
+The proof has four steps. In Step~1 we show that on the special curve the
+$m$ pairs of marks are the roots of $m$ binary quadratics that belong to a
+pencil with constant parameters, and that this embeds $\bP^1$ as a smooth
+rational curve $C$ of degree $\kk$ in $\bP^{m-1}$. In Step~2 a count of
+boundary intersection numbers shows that the pairs of marks on any
+curve in characteristic zero specializing to a multiple of $C_0$ have the same
+property. In Step~3 we parametrize the configurations with this property by a
+smooth surface $X$, on which $C$ has negative self-intersection. It follows
+that the curve in characteristic zero also maps onto a smooth rational curve of
+degree $\kk$ in $X$. In Step~4 we show that for such a curve in characteristic
+zero a certain resultant of degree $8\kk-4$ has at least $m\kk$ zeros, which
+is impossible for $m\ge8$.
+
+
+\emph{Step 1. The special curve.}
+For a general parameter $t=[S:T]$ the two marks in pair $i$ are
+$\pm L_i(t)^d$. Since $L_i$ has coefficients in $\bF_q$, their common
+square is $L_i(t)^{q-1}=L_i(t^q)/L_i(t)$, where $t^q=[S^q:T^q]$. Thus the
+two marks are the roots of
+\[
+   L_i(t)y^2-L_i(t^q)=0 .
+\]
+These quadratics belong to a pencil with parameters $\lambda_i=[a_i:b_i]$.
+The square roots of their discriminants, with signs fixed by the order of the
+marks, give the map
+\[
+   \bP^1\longrightarrow\bP^{m-1},\qquad t\longmapsto [L_i(t)^{\kk}]_i .
+\]
+Its image $C$ is a smooth rational curve of degree $\kk$. Indeed, squaring the
+coordinates recovers by interpolation the binary quadratic
+$(aS+bT)(aS^q+bT^q)$ in $a,b$, up to scale. Thus we recover the unordered pair
+$\{t,t^q\}$. The differential is injective, as one sees from $x+x^q$ in the
+chart $x=T/S$ and similarly in the other chart. Distinct parameters with the
+same unordered pair must be quadratic conjugates. They give distinct points of
+$C$ since $L_i(t^q)^{\kk}/L_i(t)^{\kk}=L_i(t)^{(q^2-1)/2}$ takes both signs.
+
+We explain why these coordinates are intrinsic. Fix the parameters of three
+pairs to frame the pencil and fix representatives of the $\lambda_i$. Write
+$F_\lambda=aU_0+bU_1$ for the pencil of binary quadratics in the mark coordinates,
+where $\lambda=[a:b]$.
+With the linear factors ordered by the labels, put
+\[
+ F_{\lambda_i}=u_i\ell_{i,+}\ell_{i,-},\qquad
+ \zeta_i=u_i\det(\ell_{i,+},\ell_{i,-}),\qquad
+ Q(\lambda)=\operatorname{disc} F_\lambda .
+\]
+Then $\zeta_i^2=Q(\lambda_i)$. Rescaling the factors does not change $\zeta_i$, and
+changing the mark coordinates or the common scale of the pencil multiplies
+all $\zeta_i$ by the same scalar. Thus $[\zeta_i]_i$ is determined rationally by the
+configuration. On our special curve it gives the map above, so $\bP^1\to C_0$
+is birational.
+
+\emph{Step 2. The pencil in characteristic zero.}
+Suppose there is a specialization as in the statement. After extending the
+valuation ring $R$, take a geometrically integral component of the generic
+curve and let $\mathcal B$ be its closure. By effectivity and constancy of
+ample degree its special cycle is $e[C_0]$ with $e>0$. The generic curve
+meets the interior since $C_0$ does. Write $B$ for its normalization.
+We compute degrees on geometric fibers.
+
+Write $P_i$ for the boundary divisor separating pair $i$ from the other marks,
+and call it a \emph{pair divisor}. We say that a boundary divisor \emph{cuts} a
+pair if the two marks of the pair lie on different sides of its split.
+Let $\mathcal D$ be the sum of the boundary divisors having a side consisting
+of one mark from each pair, or one mark from each pair except one. Count each
+split once, and write $M_i$ for the subsum omitting pair $i$. We use the same
+notation for the pullbacks to $B$. By Lemma~3.1 and formula~\textup{(2.6)} of the paper, on $C_0$ the two blocks restricted to the chosen pairs
+at each rational parameter give total contact two with $\mathcal D$, even when they
+are complementary. At the zero of $L_i$ they contribute two to $M_i$ and
+the zero pair contributes $\kk-1$ to $P_i$. By constancy of degrees,
+\[
+   \deg_B\mathcal D=4e\kk,\qquad \deg_B M_i=2e,\qquad \deg_B P_i=e(\kk-1).
+\]
+Every other boundary divisor misses $B$.
+
+Remove from $\oM_{0,2m}$ the boundary divisors missed by $B$. On this
+open set we compute orders along the remaining boundary divisors by
+letting the marks on one side coalesce to first order in a local frame.
+The individual discriminants and resultants depend on the frame.
+The ratios used below are invariant. For such a ratio $\varphi$ and
+a Cartier divisor $D$, it suffices by normality to check
+$\operatorname{div}(\varphi)\ge D$ in codimension one. If $\varphi$
+is generically nonzero on $B$ and $D$ is supported on the boundary,
+the effective divisor $\operatorname{div}(\varphi)-D$ pulls back to an
+effective divisor on $B$, even at points of simultaneous contact with
+several boundary divisors.
+
+Take binary quadratics $F_i$ with the pairs of marks as roots at the generic
+point of $B$. For any three pairs the invariant
+\[
+ \frac{\det(F_i,F_j,F_k)^2}
+ {\operatorname{disc} F_i\operatorname{disc} F_j\operatorname{disc} F_k}
+\]
+uses the coefficient rows of the quadratics. Unless identically zero, its
+divisor on $B$ is at least
+$2(\mathcal D-M_i-M_j-M_k-P_i-P_j-P_k)$. Indeed, when all three pairs are cut, the
+three quadratics acquire a common root. Along $\mathcal D$ all three discriminants
+are units, and along a pair divisor at most one vanishes, to order two.
+There are no interior poles. The lower bound has degree $2e(\kk-3)>0$,
+which is impossible. Hence the quadratics belong to a pencil.
+
+The parameters of this pencil are constant after framing three of them.
+Indeed, the square of a cross ratio of four parameters is
+\[
+ \frac{\operatorname{Res}(F_i,F_j)\operatorname{Res}(F_k,F_l)}
+      {\operatorname{Res}(F_i,F_k)\operatorname{Res}(F_j,F_l)} ,
+\]
+since the resultant of two members of a pencil is proportional to the
+square of the determinant of their parameters. This function has no zeros
+or poles on $B$. At a pair divisor all four resultants are units. At a
+divisor in $\mathcal D$ a resultant has order one if both pairs are cut and zero
+otherwise, so the orders cancel.
+
+At the generic point of $C_0$ in $\mathcal B$ use three marks to frame the
+marked line. Over this local ring $A$ the first two quadratics span a direct
+summand, since they remain independent on reduction. The others belong to
+it by generic collinearity. Frame the pencil by sending its first three
+parameters to arbitrary lifts of their special values. The remaining
+parameters extend over $R$ with their prescribed reductions, since they are
+constant on $B$ and $A\cap\operatorname{Frac}(R)=R$. Choose representatives
+lifting $(a_i,b_i)$ and continue to denote them by $\lambda_i$. The ordered
+factorizations defining $\zeta_i$ can be taken over $A$ with $u_i$ units. Thus
+the map $[\zeta_i]_i$ is regular there and reduces to our parametrization of $C$.
+
+\emph{Step 3. A surface of quadrics.}
+Let $X\subset\bP_R^{m-1}$ be defined by the condition that $\zeta_i^2=Q(\lambda_i)$
+for some binary quadratic $Q$. This is a smooth relative complete intersection
+of $m-3$ quadrics. Indeed, any three evaluations are independent, so at most
+two coordinates vanish. A dependence among the gradients would give a
+relation among the evaluations at these vanishing coordinates. Write
+$Z_i=(\zeta_i=0)$ and $\Delta=(\operatorname{disc}_\lambda Q=0)$.
+Then $\cO_X(\Delta)\simeq\cO_X(4)$. The map $B\to X$ extends by properness. On $B$ we have
+\[
+   \Delta-2Z_i-2Z_j=\mathcal D-M_i-M_j-2P_i-2P_j .
+\]
+Indeed, $\operatorname{disc}_\lambda Q=16\operatorname{Res}(U_0,U_1)$ by expansion.
+For the representatives $F_i=F_{\lambda_i}$ in the pencil we have
+\[
+   \operatorname{Res}(F_i,F_j)
+   =\det(\lambda_i,\lambda_j)^2\operatorname{Res}(U_0,U_1)
+   =\frac{\det(\lambda_i,\lambda_j)^2}{16}\operatorname{disc}_\lambda Q .
+\]
+The factor multiplying the discriminant is a nonzero constant on $B$.
+Thus the left-hand side is the divisor of
+$\operatorname{Res}(F_i,F_j)/(\operatorname{disc}F_i\operatorname{disc}F_j)$,
+whose orders were computed above. At each point choose two nonvanishing
+coordinates. It follows that $\Delta\le\mathcal D$, hence $\deg_B\cO_X(1)\le e\kk$.
+
+Close the graph in $\mathcal B\times_R X$. It is flat over $R$ and isomorphic
+to $\mathcal B$ over the generic point of $C_0$. Its special component over
+$C_0$ therefore contributes $e\kk$ to the degree of $\cO_X(1)$. By constancy of degree
+all other special components map to points in $X$. Consequently the closure of
+the generic image in $X$ has special divisor $rC$ for some $r\ge1$. Indeed
+the graph maps onto this closure, which is a flat Cartier divisor since $X$
+is regular. On the special surface $X_s$ we have $\omega_{X_s}\simeq\cO_{X_s}(m-6)$ by adjunction,
+whence
+\[
+   C^2=-2-(m-6)\kk<0,\qquad
+   p_a(rC)=1-r+\binom r2 C^2 .
+\]
+The geometric generic image is integral and has the same arithmetic genus.
+Thus $r=1$ and this image is a smooth rational curve of degree $\kk$.
+
+\emph{Step 4. The contradiction.}
+Parametrize the latter curve by homogeneous coordinates $s,t$ on $\bP^1$.
+Then $Q$ has bidegree $(2\kk,2)$ in $(s,t)$ and $(a,b)$. As a quadratic in
+$a,b$ it has distinct roots generically and no constant root. Both assertions
+follow by specialization to $(aS+bT)(aS^q+bT^q)$ on $C$, since a constant
+root would specialize to a constant root after extending $R$. Consequently
+\[
+   \operatorname{Res}_{a,b}(Q_s,Q_t)
+\]
+is a nonzero form of degree $8\kk-4$ in $s,t$. Indeed, by Euler's identity a
+common root of the two partial derivatives would be a root of $Q$, and
+implicit differentiation in characteristic zero would make it constant.
+
+On the other hand, $Q(\lambda_i)=\zeta_i^2$ implies that both derivatives at
+$\lambda_i$ are divisible by $\zeta_i$. At a point where several $\zeta_i$ vanish,
+the orders add in the resultant. To see this, write it as the determinant
+of the map $(u,v)\mapsto uQ_s+vQ_t$ from two copies of the binary linear
+forms to the binary cubics in $a,b$. Use evaluations at the corresponding
+$\lambda_i$ as the first coordinate functionals in the target, possible
+since at most two coordinates vanish. Each such row is divisible by its
+$\zeta_i$. Thus the resultant has at least $m\kk$ zeros with multiplicities,
+contradicting $m\ge8$. Finally, a lift after a finite cover would give the
+excluded specialization by proper pushforward of cycles.
+\end{proof}
+
+\emph{Applications.}
+Corollary~\ref{cor:nolift} applies to the full curve of Theorem~1.2.
+In characteristic five the map of Theorem~6.1 retains $14$ complete
+pairs of $f_{25}$ and $12$ single marks. Forgetting the single marks
+leaves $m=14>(25+1)/2$ pairs, so Corollary~\ref{cor:nolift} applies
+again. In characteristic seven forgetting the mark at infinity in
+Theorem~7.1 gives $f_7$. In either case a lift after a finite cover
+would give a lift of the projected map after the same cover.
+
+\subsection{Characteristic two}\label{ss:twolift}
+Recall the map $\wt f$ of Theorem~4.1. Put
+$K=\bF_2[u]/(u^3+u+1)$, $\wp(x)=x^2+x$ and $K_0=\wp(K)$.
+The finite labels are the $32$ pairs $(a,c)\in K\times K_0$.
+They give the sections $\wp(at)+c$ of $\cO_{\bP^1}(2)$, and $*$
+marks the section at infinity. For $s,a\in K$ and $k\in K_0$ write
+\[
+ B_{s,k}=\{(a,c):\wp(as)+c=k\},\qquad P_a=\{a\}\times K_0 .
+\]
+We call $s$ the direction of the block $B_{s,k}$, and $P_a$ a group.
+As in \S4.1, the only boundary divisors met by $\wt f$ are those of
+the blocks and the groups. Each block occurs once and each group twice.
+In the calculation below we encode $b_0+b_1u+b_2u^2$ by $b_0+2b_1+4b_2$,
+where $b_j\in\{0,1\}$.
+
+The following proposition concerns these same labels and subsets
+over a field of arbitrary characteristic.
+
+\begin{proposition}\label{two:obstruction}
+Let $\varphi\colon C\to\oM_{0,33}$ be a nonconstant morphism from a smooth
+proper connected curve over an algebraically closed field $\Bbbk$, meeting
+the interior. Suppose every boundary divisor met by $\varphi$ is indexed by
+a block $B_{s,k}$ or a group $P_a$. Then $\operatorname{char}\Bbbk=2$.
+More generally, if $\varphi$ deforms over a local Artin ring $R$ with residue
+field $\Bbbk$, allowing the smooth proper source to deform, then $2=0$ in $R$.
+\end{proposition}
+
+\begin{proof}
+The proof has three steps. First, the differences of the positions of the
+finite marks are sections of one line bundle, and for two labels $i,j$ of
+different groups the difference is, up to a unit, the product of two
+sections cutting out the divisors of the two blocks that contain $i$ and
+$j$. Second, the additive relations among the differences give the
+multiplicative relations \eqref{two:triangle} among the determinants of the
+values of these sections at two points. Third, a suitable product of
+these relations has the same factors on both sides up to one sign, which
+gives $2=0$.
+
+We use $C,\varphi$ also for the deformed curve and map and allow $R=\Bbbk$.
+For $I\subseteq K\times K_0$ with $2\le\abs I\le31$ write
+$E_I=\varphi^*\delta_I$. For distinct finite labels $i,j$ put
+\[
+    E_{ij}=\sum_{\substack{\{i,j\}\subseteq I\subseteq K\times K_0\\ \abs I\le31}} E_I .
+\]
+These are effective Cartier divisors, since the local equations remain
+nonzerodivisors on the special fiber. Divisors absent on the special
+fiber are absent on $C$.
+
+On the inverse image of the interior put $*$ at infinity and two
+finite labels $a,b$ at zero and one, respectively. Write $\zeta_i$ for the
+resulting coordinates.
+Forgetting to $i,j,l,*$ gives the identity of Cartier divisors
+\[
+  \operatorname{div}\frac{\zeta_i-\zeta_j}{\zeta_i-\zeta_l}=E_{ij}-E_{il}.
+\]
+Indeed the zeros come from the splits containing $i,j$ but not $l$
+on the side away from $*$, and similarly for the poles. Chaining these
+ratios and using $\zeta_a-\zeta_b=-1$ gives
+$\operatorname{div}(\zeta_i-\zeta_j)=E_{ij}-E_{ab}$. Multiplying all differences
+by the canonical section of $\cL=\cO_C(E_{ab})$ gives sections of
+$\cL$ with divisors $E_{ij}$ and preserves their additive relations.
+We continue to denote these sections by $\zeta_i-\zeta_j$.
+
+Two blocks $X=B_{s,k}$ and $Y=B_{s',k'}$ of different directions
+meet in two labels $i,j$, by the equation $\wp(a(s+s'))=k+k'$ for
+their first coordinates. These
+labels belong to different groups and their only common blocks are $X,Y$.
+Thus $\cL\simeq\cO_C(E_X+E_Y)$. Comparing any two blocks with one of a
+third direction shows that all $\cO_C(E_X)$ are isomorphic to a line
+bundle $\mathcal M$ with $\mathcal M^{\otimes2}\simeq\cL$. Its degree
+on the special fiber is positive. Otherwise all $E_{ij}$ there would
+be empty and the four-point ratios constant, contrary to the hypothesis.
+Choose sections $s_X$ of $\mathcal M$ cutting out $E_X$. Then
+\begin{equation}\label{two:differences}
+    \zeta_i-\zeta_j=\lambda_{ij}s_Xs_Y,\qquad \lambda_{ij}\in R^\times,
+\end{equation}
+since the quotient is everywhere invertible and $\Gamma(C,\cO_C)=R$.
+
+Blocks of different directions give incompatible splits, hence disjoint
+boundary divisors. Their sections on the special fiber are therefore
+nonproportional. Choose two points of this fiber such that the
+evaluations of every such pair of sections have nonzero determinant.
+For each pair the condition is open and nonempty on the product of the
+curve with itself, so all can be satisfied at once. Lift the points to
+$R$ by smoothness and trivialize $\mathcal M$ there. For the vector
+$v_Y\in R^2$ of values of $s_Y$ put
+\[
+   [Y,Z]=\det(v_Y,v_Z).
+\]
+This is a unit whenever $Y,Z$ have different directions.
+
+Fix $X=B_{s,k}$ and identify its labels by their first coordinates.
+For distinct $a,b\in X$ the other block containing them is
+\[
+   Y_{ab}=B_{s+1/(a+b),\,k+\wp(a/(a+b))}.
+\]
+For three distinct $x,a,b\in X$, the blocks $Y_{xa},Y_{xb},Y_{ab}$
+have distinct directions. Use \eqref{two:differences} in
+$(\zeta_x-\zeta_a)-(\zeta_x-\zeta_b)=\zeta_b-\zeta_a$, cancel $s_X$, evaluate and take the
+determinant with $v_{Y_{ab}}$. We get
+\[
+    \lambda_{xa}[Y_{xa},Y_{ab}]=\lambda_{xb}[Y_{xb},Y_{ab}].
+\]
+For four distinct $x,a,b,c\in X$, multiply these identities for
+$(y,z)=(a,b),(b,c),(c,a)$ in place of $(a,b)$. The coefficients cancel,
+giving
+\begin{equation}\label{two:triangle}
+   \prod_{(y,z)}[Y_{xy},Y_{yz}]
+       =\prod_{(y,z)}[Y_{xz},Y_{yz}].
+\end{equation}
+
+The group of order $21$ acting on the blocks by
+$\gamma_{m,e}(B_{s,k})=B_{ms^{2^e},k^{2^e}}$ for $m\in K^\times$,
+$0\le e<3$, preserves incidence, acting on labels by
+$(a,c)\mapsto(a^{2^e}/m,c^{2^e})$. Multiply \eqref{two:triangle} for
+all translates of the four labels and their block. We obtain the same
+identity with the brackets replaced by
+\[
+   Q(Y,Z)=\prod_{\gamma}[\gamma Y,\gamma Z].
+\]
+Now $Q$ is invariant under this group, and $Q(Z,Y)=-Q(Y,Z)$ since the
+order is odd. We need no group action on $C$.
+
+Write $s|k$ for $B_{s,k}$ using the codes above. Take the two choices
+\[
+ (X,x,a,b,c)=(1|0,\,1,0,2,4),\qquad (1|2,\,2,1,4,5).
+\]
+In the product of the resulting identities for $Q$, the six arguments
+on each side are as follows. In row $i$ the element $\gamma_{m,e}$
+takes the left pair to the right pair in row $j$, in the indicated
+order. One can check the table using the successive powers of $u$,
+which are $1,2,4,3,6,7,5$. The program \file{p2/sign.py} also
+checks the table directly from the incidences.
+\[
+\begin{array}{@{}rccrcc@{}}
+\toprule
+ i &\text{Left}&\text{Right}& j &(m,e)&\text{Order}\\
+\midrule
+1&(0|0,\,4|0)&(7|4,\,4|0)&3&(4,0)&\text{same}\\
+2&(7|4,\,2|4)&(3|6,\,2|4)&6&(4,1)&\text{same}\\
+3&(3|6,\,6|0)&(0|0,\,6|0)&1&(1,2)&\text{same}\\
+4&(7|6,\,3|4)&(2|6,\,3|4)&2&(7,0)&\text{same}\\
+5&(2|6,\,0|0)&(5|4,\,0|0)&5&(4,2)&\text{same}\\
+6&(5|4,\,6|6)&(7|6,\,6|6)&4&(6,0)&\text{reversed}\\
+\bottomrule
+\end{array}
+\]
+Thus the two products of units differ by a single sign. Their equality
+gives $2=0$ in $R$.
+\end{proof}
+
+\begin{corollary}\label{two:nolift}
+The map $\wt f$ does not lift to characteristic zero even after any finite
+cover by a smooth proper connected curve, allowing the source to deform.
+In characteristic different from two no integral curve has class on
+the ray of $\wt f_*[\bP^1]$.
+\end{corollary}
+
+\begin{proof}
+A finite cover, possibly inseparable, preserves the boundary support.
+For a lift over a mixed characteristic discrete valuation ring with
+uniformizer $\pi$, reduce modulo $\pi^{e+1}$, where $e$ is the valuation
+of $2$. This contradicts Proposition~\ref{two:obstruction}.
+
+An integral curve meeting the interior with proportional boundary
+intersections would satisfy the proposition after normalization.
+A curve contained in a boundary divisor is disjoint from every
+incompatible boundary divisor. But every stable split is incompatible
+with some block. Indeed, take finite labels $i,j$ in different groups
+on opposite sides, with $i$ on the side away from $*$. Take a second
+label $l$ on the side of $i$. Of the two blocks through $i,j$ at least
+one misses $l$, as their intersection is just $\{i,j\}$. This block
+also misses $*$, so it gives the required incompatible split.
+\end{proof}
+
+\subsection{Characteristic three}\label{ss:threelift}
+Let $K=\bF_3[\theta]/(\theta^3-\theta+1)$. The sections
+\[
+   x_i(t)=(t-i)^{13}-t^{13},\qquad i\in K,
+\]
+of $\cO_{\bP^1}(12)$, together with the section at infinity marked
+$*$, give the map $\wt f$ of Theorem~5.1. Denote by $f$ the map
+obtained by forgetting $*$. Over each $z\in K$ the two blocks
+\[
+  H_z^b=\{i\in K:(z-i)^{13}=b\},\qquad b=\pm1,
+\]
+each consist of $13$ sections meeting transversely. After the two
+blow-ups the central component carries the marks $z,*$ and the two
+nodes, so it remains stable after forgetting $*$. Thus for $f$ as
+well as for $\wt f$ the pullback of $\delta_{H_z^b}$ is the reduced
+point $z$, by \textup{(5.2)} of the paper.
+
+\begin{theorem}\label{three:nolift}
+Neither $f$ nor $\wt f$ lifts to characteristic zero, even after a
+finite cover of $\bP^1$ by a smooth complete connected curve.
+\end{theorem}
+
+The idea is as follows. The sections $x_i$ are the
+restrictions to a curve of functions $F_i$ on a surface, and the collisions
+over $z\in K$ come from equalities among the values of the $F_i$ at one point of this
+surface. Consider a lifting over a discrete valuation ring with uniformizer
+$\pi$, and let $e$ be the valuation of $3$. We show by induction on
+$j\le e$ that modulo $\pi^j$ the lifting is still given by the functions
+$F_i$, after a change of the two parameters of the surface and of the
+projective frame. Modulo $\pi^{e+1}$ the equalities fail, because they do not
+hold modulo $9$. The failure is measured by a vector $\eps$, and a rank
+computation shows that $\eps$ cannot be removed by a global change of the
+parameters and of the frame (Lemma~\ref{three:rank}).
+
+It suffices to treat $f$, since a lifting of $\wt f$ induces one of
+$f$. The two factors of $(t-i)^{13}=(t-i)(t^3-i^3)^4$ suggest
+allowing $t$ and $t^3$ to vary independently. Consider the functions
+\[
+   F_i(v,u)=(u-i)(v-i^3)^4-uv^4,\qquad x_i(t)=F_i(t^3,t).
+\]
+In the other chart put $v'=1/v$, $u'=u/v$. Then
+\[
+   F'_i=v^{-4}F_i
+       =-i(1-i^3v')^4+u'\frac{(1-i^3v')^4-1}{v'}.
+\]
+Thus $(v,u)$ are coordinates on the total space of
+$\cO_{\bP^1_v}(1)$, and along the curve we have $v'=s^3$, $u'=s^2$
+for $s=1/t$. The change of frame for the positions is multiplication
+by $s^{12}$.
+
+Let $\mathcal V=\cO_{\bP^1_t}(12)^{\oplus27}$. The infinitesimal changes
+of projective coordinate and of the two parameters span a subbundle
+$\cA\subset\mathcal V$ with columns
+\[
+  1,\quad x_i,\quad x_i^2,\quad
+  (t-i)^{12}-t^{12},\quad (t-i)^{10}-t^{10}.
+\]
+The first three columns are the values of the vector fields
+$\partial_x$, $x\partial_x$, $x^2\partial_x$ at the positions $x=x_i$, and
+the last two are the derivatives $\partial F_i/\partial u$ and
+$\partial F_i/\partial v$ along the curve.
+These are independent at every finite point, being polynomials in
+$i$ of distinct degrees at most $26$. At infinity the second chart
+gives, up to signs, $1,i,i^2,i^3,i^4$.
+
+The first three directions form
+$\mathcal P=\cO(12)\oplus\cO\oplus\cO(-12)$ by the change of frame.
+The quotient $\cA/\mathcal P$ is the pullback of the tangent bundle
+of the parameter surface, so the relative tangent sequence gives
+\[
+   0\longrightarrow\cO(3)\longrightarrow\cA/\mathcal P
+     \longrightarrow\cO(6)\longrightarrow0.
+\]
+The summand $\cO(-12)$ splits off from $\cA$, since differentiating
+the factor $v^{-4}$ adds only a multiple of the column $x_i$.
+Consequently $h^0(\cA)=25$, $h^1(\cA)=11$, and for
+$\mathcal R=\mathcal V/\cA$ we have $h^0(\mathcal R)=351-25+11=337$.
+
+For $H=H_z^b$ put
+\[
+   W_{z,b}=K^H/\langle 1,(z-i)^{-1},(z-i)^{-3}\rangle .
+\]
+On $H$ the frame columns are constant and the parameter columns
+are, up to constants, $b(z-i)^{-1},b(z-i)^{-3}$. The three vectors
+in the denominator are independent since a nonzero polynomial of degree at most three cannot vanish at all $13$ points. Thus
+evaluation at $z$ gives a map from $\mathcal R$ to $W_{z,b}$,
+viewed as a skyscraper sheaf. Since the two blocks at $z$ are
+disjoint, the joint map is surjective. Denote its kernel by $\mathcal N$,
+so that
+\begin{equation}\label{three:ev}
+   0\longrightarrow\mathcal N\longrightarrow\mathcal R
+    \longrightarrow\bigoplus_{z,b}W_{z,b}\longrightarrow0.
+\end{equation}
+
+Lift elements of $K$ to $(\bZ/9)[\theta]/(\theta^3-\theta+1)$ by
+taking coefficients in $\{0,1,2\}$, denoting this lift by a tilde.
+Let $\eps_{z,b}\in W_{z,b}$ be the error in the equalities on $H_z^b$
+at $(\wt z^3,\wt z)$, represented by the vector with coordinates
+\begin{equation}\label{three:error}
+   \eps_{z,b,i}=
+    \frac{(\wt z-\wt i)(\wt z^3-\wt i^3)^4-\wt b}{3}\pmod 3,
+       \qquad i\in H_z^b .
+\end{equation}
+The term $-uv^4$ is independent of $i$ and disappears in the quotient.
+
+\begin{lemma}\label{three:rank}
+We have $H^0(\mathcal N)=0$, and $\eps=(\eps_{z,b})$ is outside the
+image of $H^0(\mathcal R)$ under \eqref{three:ev}.
+\end{lemma}
+\begin{proof}
+The global sections of $\mathcal V$ are $27$-tuples of polynomials
+of degree at most $12$. To their images in $\mathcal R$ we add
+$11$ sections $Q_k$ with coordinates
+\[
+    Q_{k,i}(t)=[t^{-k}x_i(t)^2]_{\ge0},\qquad 1\le k\le11.
+\]
+Here the brackets retain the polynomial part.
+Indeed at infinity one can subtract $t^{-k}x_i^2$, a frame direction
+on the overlap, leaving a vector regular in the infinity chart.
+The connecting map to $H^1(\cA)$ takes these sections, up to sign,
+to the basis $t^{-1},\ldots,t^{-11}$ of $H^1(\cO(-12))$. Thus the
+indicated sections span $H^0(\mathcal R)$.
+
+Evaluate them on the $702$ triples $(z,b,i)$, $i\in H_z^b$, adjoining
+the three denominator vectors separately for each block. The matrix
+has rank $499$, and adjoining $\eps$ increases the rank to $500$
+as computed by \file{p3/nonlift.py}. Modulo the $162$
+denominator vectors the rank is $337=h^0(\mathcal R)$, as required.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{three:nolift}]
+Let $\nu\colon B\to\bP^1$ be a finite cover as in the theorem, possibly
+inseparable. Suppose that $B$ and $f\circ\nu$ lift over a discrete
+valuation ring $R$ of mixed characteristic with uniformizer $\pi$ and
+$e=\operatorname{ord}_\pi(3)$. We may complete and extend the residue
+field. The simple root criterion lifts $\theta$ compatibly, giving
+maps $K\to R/(\pi^e)$ and $(\bZ/9)[\theta]/(\theta^3-\theta+1)\to
+R/(\pi^{e+1})$, since $9=0$ in the latter quotient.
+
+The sequence \eqref{three:ev} remains exact on pullback by the
+finite flat map $\nu$. By Lemma~\ref{three:rank} all line bundle
+summands of $\mathcal N$ on $\bP^1$ have negative degree. Hence
+$H^0(\nu^*\mathcal N)=0$. In the lifting of $B$ the pullback $E_{z,b}$
+of $\delta_{H_z^b}$ is a relative effective Cartier divisor with
+special fiber $\nu^*(z)$ scheme-theoretically. Indeed its local
+equation reduces to a local equation for $\nu^*(z)$, a
+nonzerodivisor, which also gives flatness over $R$.
+
+Locally near a point over $z$ choose one mark in each of $H_z^1$,
+$H_z^{-1}$ and $\{z\}$. Stabilizing these three marks gives a
+projective frame in which the positions of the other marks are
+given by the four-point maps. For each further mark of $H_z^b$,
+the four-point map retaining it and the three frame marks sends the
+whole relative divisor $\delta_{H_z^b}$ to the boundary point separating
+the two marks of $H_z^b$ from the other two. Thus the positions in
+the block agree on $E_{z,b}$, even when its special fiber is nonreduced.
+Elsewhere use any three separated marks. Choose the
+frames so that on the special fiber the positions are $x_i(t)$
+or $s^{12}x_i(1/s)$, pulled back to $B$. This is possible since
+the three specified positions are distinct. On overlaps the projective
+changes of frame reduce to the identity within each chart and to
+$y\mapsto s^{12}y$ from the finite chart to the chart at infinity.
+
+For $1\le j\le e$ suppose the positions are given modulo $\pi^j$ by the expressions
+$F_i$ up to compatible local parameters and projective changes of
+frame, starting with $j=1$. Lift the parameters and changes of
+frame locally modulo $\pi^{j+1}$, using the fixed lifts of the
+coefficients. Subtract the resulting positions from the actual
+ones, divide by $\pi^j$ and reduce modulo $\pi$. Different choices
+change this vector by a linear combination of the columns of $\nu^*\cA$.
+The identity $F'_i=v^{-4}F_i$ holds also for the lifted formulas.
+Thus on passing to the chart at infinity the chain rule multiplies
+the error vector by $s^{12}$ modulo these columns, even at $j=e$.
+This is the transition of $\nu^*\mathcal V$ modulo $\nu^*\cA$, so the
+differences define a global section of $\nu^*\mathcal R$.
+
+For $j\le e$, the parameters along $E_{z,b}$ modulo $\pi^j$ must be
+$(z^3,z)$. In fact two differences of positions within the block
+have invertible Jacobian in $v,u$ by the independence of the three
+vectors defining $W_{z,b}$. The constant solution is therefore
+unique through nilpotents, starting on the reduced fiber. In passing
+to the next order, changes of the parameters on $E_{z,b}$ contribute
+only the discarded directions of $W_{z,b}$. Flatness allows division
+by $\pi^j$ there even when $\nu^*(z)$ is nonreduced.
+
+For $j<e$ the section consequently lies in $H^0(\nu^*\mathcal N)=0$.
+The errors can thus be removed by local corrections of the five
+parameters of the surface and frame. These corrections are unique
+since the five columns are independent, so they are compatible on
+overlaps. This proves the assertion inductively through $\pi^e$.
+
+For $j=e$ the section evaluates instead to the pullback of
+$-\eps$ multiplied by the nonzero residue of $3/\pi^e$, by
+\eqref{three:error}. The constants split off $\nu_*\cO_B$. Indeed, this vector bundle
+on $\bP^1$ has just one independent global section, so in its splitting
+as a direct sum of line bundles one summand is trivial and all others
+have negative degree.
+By the projection formula, projecting onto that summand gives a
+section of $\mathcal R$ with the same prescribed values. This
+contradicts Lemma~\ref{three:rank}.
+\end{proof}
+
+\subsection*{Computer verification}
+The files \file{p2/sign.py} and \file{p3/nonlift.py} in the repository
+verify the sign calculation in Proposition~\ref{two:obstruction} and
+the ranks in Lemma~\ref{three:rank}, respectively. Lean verifies both
+computations and proves the nonlifting implications under the geometric
+hypotheses described in \file{nonlifting/README.md}. The geometric
+proofs have not been formalized in full.
+
+\end{document}

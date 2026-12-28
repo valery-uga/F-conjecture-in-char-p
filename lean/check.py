@@ -12,14 +12,15 @@ import tempfile
 root = Path(__file__).resolve().parent
 os.chdir(root)
 cli = argparse.ArgumentParser(description=__doc__)
-cli.add_argument("--bound", action="store_true",
+mode = cli.add_mutually_exclusive_group()
+mode.add_argument("--bound", action="store_true",
                  help="Build just the logarithmic bound and its proof dependencies")
-cli.add_argument("--compiled", action="store_true",
+mode.add_argument("--nonlifting", action="store_true",
+                  help="Check the nonlifting supplement and its proof dependencies")
+mode.add_argument("--compiled", action="store_true",
                  help="Also run the compiler-assisted finite checks after the kernel audit")
 args = cli.parse_args()
-if args.compiled and args.bound:
-    cli.error("--compiled requires the full project")
-bound_only = args.bound
+focused = args.bound or args.nonlifting
 # Keep the certificate tables and the C++ digit strings at the pinned revision.
 external = {
     "p5/centers40.txt": "408e7a92d38b673dbd3d8aea1621acde8162a431ef4299a346f55db718423dfb",
@@ -37,7 +38,7 @@ witnesses = {
 }
 
 def verify_inputs():
-    if bound_only:
+    if args.bound:
         return
     for name, digest in witnesses.items():
         if hashlib.sha256((root / name).read_bytes()).hexdigest() != digest:
@@ -75,7 +76,7 @@ def prepare_hints():
 
 
 verify_inputs()
-if not bound_only:
+if not focused:
     prepare_hints()
 sources = {p.stem: p.read_bytes() for p in root.glob("*.lean")}
 imports = {m: re.findall(r"^import +(\w+) *$", src.decode(), re.M) for m, src in sources.items()}
@@ -86,9 +87,15 @@ listed = re.search(r"let files := #\[([^\]]*)\]", sources["Audit"].decode())
 if set(re.findall(r"\x60(\w+)", listed[1])) != modules:
     raise RuntimeError("Audit.lean must inspect every proof module")
 
-if bound_only:
+if focused:
+    entry = "LogBound"
+    if args.nonlifting:
+        entry = "Verify"
+        supplement = root.parent / "nonlifting" / "Verify.lean"
+        sources[entry] = supplement.read_bytes()
+        imports[entry] = re.findall(r"^import +(\w+) *$", sources[entry].decode(), re.M)
     needed = set()
-    pending = ["LogBound"]
+    pending = [entry]
     while pending:
         m = pending.pop()
         if m not in needed:
@@ -96,9 +103,10 @@ if bound_only:
             pending.extend(imports[m])
     audit = sources["Audit"].decode()
     template = audit[audit.index("import Lean.Util.CollectAxioms"):]
-    audit = "import LogBound\n" + template.replace(
+    audit = f"import {entry}\n" + template.replace(
         listed[1], ", ".join(chr(96) + m for m in sorted(needed)))
-    audit += "\n#check FP.Sample.logarithmic_bound\n#print axioms FP.Sample.logarithmic_bound\n"
+    if args.bound:
+        audit += "\n#check FP.Sample.logarithmic_bound\n#print axioms FP.Sample.logarithmic_bound\n"
     sources = {m: sources[m] for m in needed}
 
 # Keep expensive reductions from competing with one another. Do this
@@ -113,10 +121,21 @@ def lean(*args):
     return subprocess.run(["sh", "lean-local.sh", *args], text=True,
                           stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
 
+def source_path(m):
+    if args.nonlifting and m == "Verify":
+        return supplement
+    return root / (m + ".lean")
+
 def build(m):
-    if sources[m] != (root / (m + ".lean")).read_bytes():
+    src = source_path(m)
+    if sources[m] != src.read_bytes():
         raise RuntimeError("Edited while running: " + m)
-    result = lean("-DwarningAsError=true", "-o", str(work / (m + ".olean")), m + ".lean")
+    flags = ["-R", str(src.parent)] if src.parent != root else []
+    if m == "SevenBatch01":
+        # This kernel reduction exceeds the default 4700 MiB limit.
+        flags.extend(["-M", "6400"])
+    result = lean("-DwarningAsError=true", "-o", str(work / (m + ".olean")),
+                  *flags, os.path.relpath(src, root))
     if result.returncode:
         raise RuntimeError(m + ".lean\n" + result.stdout)
     return result.stdout
@@ -147,8 +166,8 @@ with tempfile.TemporaryDirectory(prefix="fp-lean-") as temp:
                     if log:
                         print(log.strip(), flush=True)
                     done.add(m)
-    if bound_only:
-        path = work / "LogAudit.lean"
+    if focused:
+        path = work / (entry + "Audit.lean")
         path.write_text(audit)
         result = lean("-DwarningAsError=true", str(path))
         if result.returncode:
@@ -157,7 +176,7 @@ with tempfile.TemporaryDirectory(prefix="fp-lean-") as temp:
     elif set(sources) != {p.stem for p in root.glob("*.lean")}:
         raise RuntimeError("Set of sources changed during build")
     for m in sorted(sources):
-        if sources[m] != (root / (m + ".lean")).read_bytes():
+        if sources[m] != source_path(m).read_bytes():
             raise RuntimeError("Source changed during build: " + m)
     if args.compiled:
         subprocess.run([sys.executable, "compiled/check.py"], check=True)

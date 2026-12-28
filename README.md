@@ -1,15 +1,27 @@
 # Counterexamples to the F-conjecture in positive characteristic
 
-This repository contains the computer verifications for Valery Alexeev’s paper
-*Counterexamples to the F-conjecture in positive characteristic*. References
-to the paper follow the numbering in `fp2.tex`. The programs check the finite
-calculations in Sections 4–8 and in the supplement. The coefficient tables
-and lists of centers are part of the definitions of the divisors.
+This repository contains the computer verifications and two supplements
+to Valery Alexeev’s paper *Counterexamples to the F-conjecture in positive
+characteristic*. References to the paper follow `fp2.tex`. The coefficient
+tables and lists of centers are part of the definitions of the divisors.
 
-The [supplement (PDF)](asymptotics/proof.pdf) proves the logarithmic bound
-on $n_0(p)$ in Remark 1.4(2). Its [LaTeX source](asymptotics/proof.tex)
-compiles independently of the paper. From the repository root, run
-`latexmk -pdf -cd asymptotics/proof.tex`.
+## Supplements
+
+- **A.** [A logarithmic bound for the number of marks](asymptotics/proof.pdf)
+  proves the estimate for $n_0(p)$ in Remark 1.4(2).
+  [LaTeX source](asymptotics/proof.tex)
+- **B.** [Nonlifting of the counterexamples to the F-conjecture](nonlifting/proof.pdf)
+  proves that the maps in Theorems 1.1 and 1.2 do not lift to characteristic
+  zero, even after a finite cover. Proposition B.1 also gives the criterion
+  used for the projected curves in Supplement A.
+  [LaTeX source](nonlifting/proof.tex) · [Lean proofs and hypotheses](nonlifting/README.md)
+
+Each supplement compiles independently. From the repository root, run
+
+~~~sh
+latexmk -pdf -cd asymptotics/proof.tex
+latexmk -pdf -cd nonlifting/proof.tex
+~~~
 
 ## Lean formalization
 
@@ -18,25 +30,16 @@ Theorems 1.1 and 1.2 and the bounds on $n_0(p)$ in Corollary 1.3.
 This includes the finite F-nefness checks in characteristics 3, 5, 11
 and 13. The proofs assume the standard geometric facts used to compute
 intersections on $\overline{M}_{0,n}$ and on the families of curves.
-For Table 1 of the paper, Lean verifies the numerical conclusions,
-sometimes by a different argument.
+Lean verifies every numerical result in Table 1. In characteristic
+three, [ThreeNative](lean/compiled/ThreeNative.lean) verifies (5.4) and
+[the descent argument](lean/Descent.lean) proves the bound $31{,}107$
+of Lemma 5.2 (`FP.Descent.four_flagsOfSquares`).
 
-- In characteristic two, [Obstruction](lean/Obstruction.lean) checks the
-  sign cancellation in the product of the 42 translates of (4.5)
-  directly. The six-row table in Proposition 4.2 is checked by
-  [the Python program](p2/sign.py).
-- In characteristic three, [ThreeNative](lean/compiled/ThreeNative.lean)
-  verifies the pair bound (5.4). The [descent proof](lean/Descent.lean)
-  combines the two errors at each step to prove the defect bound
-  $31{,}107$ of Lemma 5.2 (`FP.Descent.four_flagsOfSquares`).
-- [Rank](lean/Rank.lean) verifies the ranks 499 and 500 used in the proof
-  of Lemma 5.3. [RankExtension](lean/RankExtension.lean) treats extension
-  of the ground field.
-
-The sign and rank checks are ingredients of the nonlifting arguments.
-The geometric proofs of nonlifting have not been formalized in full.
-The [Lean guide](lean/README.md) describes the additional hypotheses
-in the formalized parts of those proofs.
+The [nonlifting verification](nonlifting/README.md) is separate. Lean
+checks the sign and rank computations and proves the nonlifting
+implications under additional geometric hypotheses. Those hypotheses
+are listed in the [audit log](nonlifting/lean.log). The geometric
+arguments have not been formalized in full.
 
 | Result | Lean declaration |
 | --- | --- |
@@ -52,12 +55,13 @@ hypotheses and axiom dependencies of the three main results. The
 proofs and gives instructions for running individual checks.
 
 With Lean installed via Elan, Python 3.9 or later and a C++17 compiler,
-run the following from the repository root for the full verification.
+run the following from the repository root to check the paper and the supplements.
 
 ~~~sh
 cd lean
 lake exe cache get
 sh check.sh --compiled
+sh check.sh --nonlifting
 ~~~
 
 The `lake` command fetches the pinned dependencies and the mathlib
@@ -109,7 +113,8 @@ divisors to the parametrizing line.
 | §6 | [`p5`](p5/) | Characteristic 5, 40 marks | −96 |
 | §7 | [`p7`](p7/) | Characteristic 7, 17 marks | −1 |
 | §8 | [`odd`](odd/) | Full paired power curves for $q=11,13,17,25$ | $-2(q+1)$ |
-| Supplement | [`asymptotics`](asymptotics/) | Numerical estimates for the logarithmic bound | — |
+| Supplement A | [`asymptotics`](asymptotics/) | Numerical estimates for the logarithmic bound | — |
+| Supplement B | [`nonlifting`](nonlifting/) | Sign cancellation and matrix ranks | — |
 
 The notation below follows the corresponding section of the paper. A subset
 of labels is stored as a nonnegative integer. Bit $i$, starting with the
@@ -133,11 +138,6 @@ the subsequent orbits. The size bounds for the two orientations of (4.2)
 are $33-|X\triangle Y|$ and $|X\triangle Y|$. Among 201,152 pairs these
 leave 3,983 and 1,637 tests, respectively. The condition $r_X+2r_Y<33$
 in (4.3) leaves 14,416 tests, with equality in 4,886.
-
-[`p2/sign.py`](p2/sign.py) checks the table in Proposition 4.2 and
-independently multiplies all 42 bracket identities (4.5). Once the
-arguments are ordered, the exponents of all 112 brackets vanish and
-the remaining sign is $-1$.
 
 ### §5. Characteristic three
 
@@ -186,13 +186,6 @@ $$
 Subtracting $c=32{,}000$ on nonempty proper subsets gives F-degree at
 least $32{,}000-31{,}107=893$ and changes the degree on the constructed
 curve from −15,000,000 to −4,248,000.
-
-[`p3/nonlift.py`](p3/nonlift.py) constructs the matrix of Lemma 5.3 over
-$\mathbf F_{27}$ from (5.1) and (5.6). Its 702 rows are indexed by triples
-$(z,b,i)$. The first 513 columns comprise 351 monomials and 162 vectors
-defining the quotients. The next 11 columns are the $Q_k$, and the last
-is the error column. The ranks at 513, 524 and 525 columns are 488, 499
-and 500, respectively.
 
 ### §6. Characteristic five
 
@@ -265,7 +258,7 @@ remaining orders use the following checks.
   These families cover all critical partitions and also include some
   noncritical ones. The degrees are −24 and −28.
 
-### Supplement. Logarithmic bound
+### Supplement A. Logarithmic bound
 
 [`asymptotics/check.py`](asymptotics/check.py) enumerates the 11 graphs
 with five edges, maximum degree two and no isolated vertices. It checks the
@@ -278,3 +271,20 @@ sampling estimates in §A.5 using rational arithmetic. It uses 60 terms of
 the series for $\exp(25)$ to bound the logarithm at $q=140,000,000$.
 The final comparison is $50759/9000000<57/10057$. The proof of existence
 is probabilistic. This check uses no random trials.
+
+### Supplement B. Nonlifting
+
+[`p2/sign.py`](p2/sign.py) checks the table in Proposition B.3 and
+independently multiplies all 42 bracket identities (B.2). Once the
+arguments are ordered, the exponents of all 112 brackets vanish and
+the remaining sign is $-1$.
+
+[`p3/nonlift.py`](p3/nonlift.py) constructs the matrix of Lemma B.6 over
+$\mathbf F_{27}$ from (5.1) in the paper and (B.4) in the supplement.
+Its 702 rows are indexed by triples $(z,b,i)$. The first 513 columns
+comprise 351 monomials and 162 vectors defining the quotients. The next
+11 columns are the $Q_k$, and the last is the error column. The ranks
+at 513, 524 and 525 columns are 488, 499 and 500, respectively.
+
+For the hypotheses, Lean declarations and commands for verifying
+these results, see the [nonlifting guide](nonlifting/README.md).

@@ -32,17 +32,31 @@ Here `Real.log` is the natural logarithm. The geometric input `FP.Sample.Standar
 * [BinaryF](BinaryF.lean) and its dependencies handle every choice of minimizing entries. [SampleF](SampleF.lean) assembles these results as `FP.Sample.supplement` over an arbitrary odd finite field in the stated range. [LogBound](LogBound.lean) checks the contact hypotheses over extensions, applies the geometric pairings, and specializes to the prime field.
 * [ProjectLift](ProjectLift.lean) also proves nonlifting for the **same sample**, relative to the additional geometric hypotheses described below. These are unnecessary for the upper bound.
 
+## Nonlifting after finite covers
+
+[Supplement B](../nonlifting/proof.pdf) contains the geometric arguments.
+Its [guide](../nonlifting/README.md) matches the proofs with Lean declarations,
+identifies their additional geometric hypotheses, and gives the correspondence
+with the earlier numbering in the Lean source comments.
+The [separate entry point](../nonlifting/Verify.lean) includes both forgetful
+arguments without requiring the F-nefness of the divisors.
+
 ## Reproduction
 
 Use Lean 4.33.1 with the compiled mathlib dependencies pinned in [lake-manifest.json](lake-manifest.json). Run the desired command from this directory.
 
 ```sh
 sh check.sh --bound
+sh check.sh --nonlifting
 sh check.sh
 sh check.sh --compiled
 ```
 
 * `--bound` builds just the logarithmic bound and its dependencies.
+* `--nonlifting` builds the dependencies of Supplement B, checks the two
+  forgetful arguments, prints the types of the nonlifting results and
+  audits the axioms of every declaration in these modules.
+  [Recorded output](../nonlifting/lean.log)
 * The default command builds every top-level Lean file in a fresh directory with warnings as errors. [Audit.lean](Audit.lean) checks all local declarations using `Lean.collectAxioms`. The only permitted axioms in this part are `propext`, `Classical.choice` and `Quot.sound`. Audit success for a conditional theorem verifies its implication. The hypotheses are visible in [MainResults](MainResults.lean).
 * `--compiled` also builds the [compiler-assisted proofs](compiled/) in that same fresh directory. These use Lean's `native_decide`, which trusts the compiler and its evaluation of the specified closed Boolean tests. The kernel checks the proofs relating these tests to the paper. [The second audit](compiled/Audit.lean) checks all declarations in this directory and requires exactly the five named decisions in the corollary. [The second build script](compiled/check.py) uses code generated from the listed Lean modules by the pinned toolchain to accelerate the largest loops.
 

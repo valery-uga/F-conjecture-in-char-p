@@ -1,0 +1,337 @@
+Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+PASS Centers.lean
+PASS Seven.lean
+'FP.Seven.pullback_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FP.Seven.all_F_curves' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Binary.lean
+PASS FiveRead.lean
+PASS FiveTable.lean
+PASS FiveOrder.lean
+PASS Four.lean
+'FP.Four.cubic_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FP.Four.proposition_8_2' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Costs.lean
+PASS FiveWords.lean
+PASS Immersion.lean
+PASS Intersection.lean
+PASS FiveGroup.lean
+PASS Blocks.lean
+PASS FiveGeometry.lean
+PASS Asymptotic.lean
+PASS Numerical.lean
+PASS Matching.lean
+PASS FiveValues.lean
+PASS BinaryBase.lean
+PASS FiveReduction.lean
+PASS Descent.lean
+PASS FivePruning.lean
+PASS FiveScan.lean
+PASS BinaryBounds.lean
+PASS FiveBuckets.lean
+PASS Pencil.lean
+PASS Obstruction.lean
+'FP.Obstruction.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FP.Obstruction.no_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FP.Obstruction.no_ray' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS RankCore.lean
+PASS BinaryPart.lean
+PASS Nonlifting.lean
+PASS BinaryNear.lean
+PASS RankElim.lean
+PASS BinaryError.lean
+PASS BinaryCharge.lean
+PASS BinaryLocal.lean
+PASS BinaryOrdinary.lean
+PASS BinaryDifferent.lean
+PASS BinarySame.lean
+PASS BinaryF.lean
+PASS Small.lean
+PASS Sample.lean
+PASS SpecialMap.lean
+PASS RankNumbers.lean
+PASS BoundaryPencil.lean
+PASS RankGrades.lean
+PASS Specialization.lean
+PASS RankCoordinates.lean
+PASS SampleEdges.lean
+PASS Projected.lean
+PASS RankInitial.lean
+PASS SampleClique.lean
+PASS ProjectLiftDiv.lean
+'FP.ProjectLift.Divisors.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FP.ProjectLift.Divisors.pencil' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS ProjectLiftSigns.lean
+PASS RankError.lean
+PASS RankExtras.lean
+PASS ProjectLiftGraph.lean
+PASS ProjectLiftLocal.lean
+PASS RankField.lean
+PASS RankReduction.lean
+PASS ProjectLiftFrame.lean
+PASS SampleGraph.lean
+PASS Rank.lean
+PASS ProjectLiftSpecial.lean
+PASS SampleF.lean
+PASS RankExtension.lean
+PASS ProjectLiftReduction.lean
+PASS LogBound.lean
+PASS ProjectLiftRatio.lean
+PASS Ties.lean
+'FP.Ties.ties' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FP.Ties.loss_lemma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FP.Ties.height_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FP.Ties.height_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FP.Ties.height_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FP.Ties.two_center_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FP.Ties.uniform_fineq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FP.Ties.weighted17_fineq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FP.Ties.weighted25_fineq' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS ProjectLiftContacts.lean
+PASS ProjectLiftParam.lean
+PASS ProjectLiftData.lean
+PASS Uniform.lean
+'FP.Uniform.Odd.theorem_8_16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FP.Uniform.Odd.uniform_atDegree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FP.Uniform.Odd.theorem_8_18_17' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FP.Uniform.Odd.theorem_8_18_25' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FP.Uniform.Odd.weighted_atDegree' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS ProjectLiftComponent.lean
+PASS ProjectLift.lean
+PASS ProjectLiftForms.lean
+PASS IncidenceField.lean
+PASS FiveField.lean
+PASS FiveRealization.lean
+PASS Verify.lean
+FP.ProjectLift.arbitrary_forms {F I : Type} [Field F] [Fintype F] [DecidableEq F] [Fintype I] (a b : I → F)
+  (hd : FP.SpecialMap.Independent a b) (hF : ringChar F ≠ 2) (hm : 8 ≤ Fintype.card I)
+  (hs : FP.ProjectLift.Signs a b ∨ Fintype.card F / 2 + 1 < Fintype.card I) :
+  ∃ T π,
+    T.card = Fintype.card I ∧
+      (∀ (i : I),
+          ∃ ε,
+            (ε = 1 ∨ ε = -1) ∧
+              ∀ (K : Type) [inst : Field K] (σ : F →+* K) (x y : K),
+                (σ (a i) * x + σ (b i) * y) ^ (Fintype.card F / 2) =
+                  σ ε * (σ (FP.ProjectLift.A T (π i)) * x + σ (FP.ProjectLift.B T (π i)) * y) ^ (Fintype.card F / 2)) ∧
+        ∀ (geo : FP.ProjectLift.Geometry T), ¬geo.specializes ∧ IsEmpty geo.Cover
+FP.ProjectLift.no_specialization {F : Type} [Field F] [Fintype F] [DecidableEq F] {T : Finset (Option F)}
+  (hF : ringChar F ≠ 2) (hm : 8 ≤ T.card) (hs : FP.Sample.NonliftingSigns T ∨ Fintype.card F / 2 + 1 < T.card)
+  (geo : FP.ProjectLift.Geometry T) : ¬geo.specializes
+FP.ProjectLift.no_lift {F : Type} [Field F] [Fintype F] [DecidableEq F] {T : Finset (Option F)} (hF : ringChar F ≠ 2)
+  (hm : 8 ≤ T.card) (hs : FP.Sample.NonliftingSigns T ∨ Fintype.card F / 2 + 1 < T.card)
+  (geo : FP.ProjectLift.Geometry T) : IsEmpty geo.Cover
+FP.ProjectLift.full {F : Type} [Field F] [Fintype F] [DecidableEq F] (hF : ringChar F ≠ 2) (hq : 7 ≤ Fintype.card F)
+  (geo : FP.ProjectLift.Geometry Finset.univ) : ¬geo.specializes ∧ IsEmpty geo.Cover
+FP.Five.nonlifting.{u_1} {F : Type} [Field F] [Fintype F] [DecidableEq F] (e : Fin 25 ≃ F) (hF : ringChar F ≠ 2)
+  (ho : Fintype.card F = 25) (geo : FP.ProjectLift.Geometry (FP.Five.fullPairs e)) {Cover : Type u_1}
+  (forget : (∀ z ∈ FP.Five.fullPairs e, ∀ (b : Bool), ∃ v, FP.Five.mark e v = (z, b)) → Cover → geo.Cover) :
+  IsEmpty Cover
+FP.Seven.nonlifting.{u_1} (geo : FP.ProjectLift.Geometry Finset.univ) {Cover : Type u_1} (forget : Cover → geo.Cover) :
+  IsEmpty Cover
+FP.ProjectLift.supplement (F : Type) [Field F] [Fintype F] [DecidableEq F] (hF : ringChar F ≠ 2)
+  (hq : 140000000 ≤ Fintype.card F) :
+  ∃ T R,
+    ∃ (g : FP.Sample.Good T R) (ht : 8 ≤ T.card),
+      Fintype.card (FP.Sample.Marks T) = 2 * FP.Asymptotic.m ↑(Fintype.card F) ∧
+        FP.Intersection.liftedDegree (FP.Sample.height g ht) (FP.Sample.contacts T) ↑(Fintype.card F / 2) < 0 ∧
+          (∀ (A B C D : Finset (FP.Sample.Marks T)),
+              FP.BinF.Part A B C D → 0 ≤ FP.Intersection.fDegree (FP.Sample.height g ht) A B C D) ∧
+            ∀ (geo : FP.ProjectLift.Geometry T), ¬geo.specializes ∧ IsEmpty geo.Cover
+FP.Obstruction.sign_check :
+  FP.Obstruction.parity (List.flatMap FP.Obstruction.Row.left FP.Obstruction.rows) = false ∧
+    FP.Obstruction.parity (List.flatMap FP.Obstruction.Row.right FP.Obstruction.rows) = true ∧
+      FP.Obstruction.sortedPairs (List.flatMap FP.Obstruction.Row.left FP.Obstruction.rows) =
+        FP.Obstruction.sortedPairs (List.flatMap FP.Obstruction.Row.right FP.Obstruction.rows)
+FP.Obstruction.obstruction.{u_1, u_2, u_3, u_4, u_5, u_6} {R : Type u_1} {M : Type u_2} {N : Type u_3} [CommRing R]
+  [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N] {D : Type u_4} {Pic : Type u_5} [AddCommGroup D]
+  [AddCommGroup Pic] (d : FP.Obstruction.Boundary D Pic) {T : Type u_6} [TopologicalSpace T] [IsLocalRing R]
+  [IrreducibleSpace T]
+  (sections :
+    (∀ (X : FP.Obstruction.Block), d.cls (d.E X) = d.cls (d.E 0)) →
+      d.cls (d.E 0) + d.cls (d.E 0) = d.cls d.ref → Nonempty (FP.Obstruction.Sections R M N T d)) :
+  2 = 0
+FP.Obstruction.no_lift.{u_1, u_2, u_3, u_4, u_5, u_6} {R : Type u_1} {M : Type u_2} {N : Type u_3} [CommRing R]
+  [AddCommGroup M] [AddCommGroup N] {D : Type u_4} {Pic : Type u_5} [AddCommGroup D] [AddCommGroup Pic]
+  (d : FP.Obstruction.Boundary D Pic) {T : Type u_6} [TopologicalSpace T] [IsDomain R] [IrreducibleSpace T] (π : R)
+  (hπ : π ≠ 0) (hn : ¬IsUnit π) (e : ℕ) (u : Rˣ) (h : 2 = π ^ e * ↑u) [IsLocalRing (R ⧸ Ideal.span {π ^ (e + 1)})]
+  [Module (R ⧸ Ideal.span {π ^ (e + 1)}) M] [Module (R ⧸ Ideal.span {π ^ (e + 1)}) N]
+  (sections :
+    (∀ (X : FP.Obstruction.Block), d.cls (d.E X) = d.cls (d.E 0)) →
+      d.cls (d.E 0) + d.cls (d.E 0) = d.cls d.ref →
+        Nonempty (FP.Obstruction.Sections (R ⧸ Ideal.span {π ^ (e + 1)}) M N T d)) :
+  False
+FP.Obstruction.no_ray.{u_1, u_2, u_3, u_4, u_5, u_6} {R : Type u_1} {M : Type u_2} {N : Type u_3} [CommRing R]
+  [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N] {D : Type u_4} {Pic : Type u_5} [AddCommGroup D]
+  [AddCommGroup Pic] {T : Type u_6} [TopologicalSpace T] [IsLocalRing R] [IrreducibleSpace T] (hchar : ringChar R ≠ 2)
+  (degree : FP.Obstruction.Block → ℤ) (hne : ∀ (X : FP.Obstruction.Block), degree X ≠ 0)
+  (cases :
+    (∃ S, FP.Obstruction.stable S ∧ ∀ (X : FP.Obstruction.Block), FP.Obstruction.crosses S X → degree X = 0) ∨
+      ∃ d,
+        (∀ (X : FP.Obstruction.Block), d.cls (d.E X) = d.cls (d.E 0)) →
+          d.cls (d.E 0) + d.cls (d.E 0) = d.cls d.ref → Nonempty (FP.Obstruction.Sections R M N T d)) :
+  False
+FP.Rank.Cubic.computed :
+  Module.finrank FP.Rank.Cubic.F ↥(FP.Rank.firstSpace FP.Rank.Cubic.F) = 488 ∧
+    Module.finrank FP.Rank.Cubic.F ↥(Submodule.span FP.Rank.Cubic.F (Set.range (FP.Rank.columns FP.Rank.Cubic.card))) =
+        499 ∧
+      Module.finrank FP.Rank.Cubic.F
+          ↥(Submodule.span FP.Rank.Cubic.F (Set.range (FP.Rank.columns FP.Rank.Cubic.card)) ⊔
+              FP.Rank.Cubic.F ∙ FP.Rank.Cubic.errorColumn) =
+        500
+FP.Rank.Cubic.lemma53.{u_5} {H : Type u_5} [AddCommGroup H] [Module FP.Rank.Cubic.F H]
+  [FiniteDimensional FP.Rank.Cubic.F H] (ev : H →ₗ[FP.Rank.Cubic.F] FP.Rank.Cubic.Target)
+  (dim : Module.finrank FP.Rank.Cubic.F H ≤ 337)
+  (ordinarySections : ∀ (i : FP.Rank.Cubic.F), ∀ t < 13, FP.Rank.Cubic.project (FP.Rank.ordinary i t) ∈ ev.range)
+  (extraSections : ∀ (d : ℕ), 1 ≤ d → d ≤ 11 → FP.Rank.Cubic.project (FP.Rank.Q FP.Rank.Cubic.F d) ∈ ev.range) :
+  ev.ker = ⊥ ∧ FP.Rank.Cubic.project FP.Rank.Cubic.errorColumn ∉ ev.range
+FP.Rank.Cubic.extended_ranks.{u_3} (k : Type u_3) [Field k] [Algebra FP.Rank.Cubic.F k] :
+  Module.finrank k ↥(Submodule.span k (Set.range (FP.Rank.Cubic.extend k ∘ FP.Rank.columns FP.Rank.Cubic.card))) = 499 ∧
+    Module.finrank k
+        ↥(Submodule.span k (Set.range (FP.Rank.Cubic.extend k ∘ FP.Rank.columns FP.Rank.Cubic.card)) ⊔
+            k ∙ FP.Rank.Cubic.extend k FP.Rank.Cubic.errorColumn) =
+      500
+FP.Rank.Cubic.no_lift.{u_5, u_6, u_7, u_8, u_9, u_10} {H : Type u_5} [AddCommGroup H] [Module FP.Rank.Cubic.F H]
+  [FiniteDimensional FP.Rank.Cubic.F H] {HB : Type u_6} {TB : Type u_7} [AddCommGroup HB] [Module FP.Rank.Cubic.F HB]
+  [FiniteDimensional FP.Rank.Cubic.F HB] [AddCommGroup TB] [Module FP.Rank.Cubic.F TB]
+  (ev : H →ₗ[FP.Rank.Cubic.F] FP.Rank.Cubic.Target) (evB : HB →ₗ[FP.Rank.Cubic.F] TB)
+  (pull : FP.Rank.Cubic.Target →ₗ[FP.Rank.Cubic.F] TB) {A : Type u_8} {U : Type u_9} {B : Type u_10} [AddCommGroup A]
+  [Module FP.Rank.Cubic.F A] [FiniteDimensional FP.Rank.Cubic.F A] [AddCommGroup U] [Module FP.Rank.Cubic.F U]
+  [FiniteDimensional FP.Rank.Cubic.F U] [AddCommGroup B] [Module FP.Rank.Cubic.F B]
+  [FiniteDimensional FP.Rank.Cubic.F B] (inc : A →ₗ[FP.Rank.Cubic.F] U) (res : U →ₗ[FP.Rank.Cubic.F] H)
+  (δ : H →ₗ[FP.Rank.Cubic.F] B) (incInj : Function.Injective ⇑inc) (ex1 : inc.range = res.ker) (ex2 : res.range = δ.ker)
+  (hA : Module.finrank FP.Rank.Cubic.F A = 13 + 1 + 4 + 7) (hU : Module.finrank FP.Rank.Cubic.F U = 27 * 13)
+  (hB : Module.finrank FP.Rank.Cubic.F B = 11)
+  (ordinarySections : ∀ (i : FP.Rank.Cubic.F), ∀ t < 13, FP.Rank.Cubic.project (FP.Rank.ordinary i t) ∈ ev.range)
+  (extraSections : ∀ (d : ℕ), 1 ≤ d → d ≤ 11 → FP.Rank.Cubic.project (FP.Rank.Q FP.Rank.Cubic.F d) ∈ ev.range) {m : ℕ}
+  (d : Fin m → ℤ) (s : Fin m → ℕ) (deg : ℤ) (degpos : 0 < deg)
+  (base : Module.finrank FP.Rank.Cubic.F ↥ev.ker = ∑ i, FP.Descent.lineSections (d i))
+  (cover : Module.finrank FP.Rank.Cubic.F ↥evB.ker = ∑ i, s i) (vanish : ∀ (i : Fin m), deg * d i < 0 → s i = 0) {n : ℕ}
+  (c : Fin n → ℤ) (one : ∑ i, FP.Descent.lineSections (c i) = 1)
+  (split :
+    ∀ (i : Fin n),
+      c i = 0 →
+        (∀ (j : Fin n), j ≠ i → c j < 0) →
+          ∃ p q, (∀ (v : HB), q (evB v) = ev (p v)) ∧ ∀ (y : FP.Rank.Cubic.Target), q (pull y) = y)
+  (e : ℕ) (epos : 1 ≤ e) (a : FP.Rank.Cubic.F) (unit : a ≠ 0) (Good : ℕ → Prop) (start : Good 1)
+  (step :
+    ∀ (j : ℕ),
+      1 ≤ j →
+        j ≤ e →
+          Good j →
+            ∃ v,
+              (j < e → evB v = 0) ∧
+                (j = e → evB v = a • pull (FP.Rank.Cubic.project FP.Rank.Cubic.errorColumn)) ∧
+                  (j < e → v = 0 → Good (j + 1))) :
+  False
+FP.Rank.Cubic.extended_no_lift.{u_2, u_3, u_4, u_5, u_6, u_7, u_8, u_9} {k : Type u_2} [Field k]
+  [Algebra FP.Rank.Cubic.F k] {H : Type u_3} {T : Type u_4} {HB : Type u_5} {TB : Type u_6} [AddCommGroup H]
+  [Module k H] [FiniteDimensional k H] [AddCommGroup T] [Module k T] [AddCommGroup HB] [Module k HB]
+  [FiniteDimensional k HB] [AddCommGroup TB] [Module k TB] (ev : H →ₗ[k] T) (evB : HB →ₗ[k] TB) (pull : T →ₗ[k] TB)
+  {A : Type u_7} {U : Type u_8} {B : Type u_9} [AddCommGroup A] [Module k A] [FiniteDimensional k A] [AddCommGroup U]
+  [Module k U] [FiniteDimensional k U] [AddCommGroup B] [Module k B] [FiniteDimensional k B] (inc : A →ₗ[k] U)
+  (res : U →ₗ[k] H) (δ : H →ₗ[k] B) (incInj : Function.Injective ⇑inc) (ex1 : inc.range = res.ker)
+  (ex2 : res.range = δ.ker) (hA : Module.finrank k A = 13 + 1 + 4 + 7) (hU : Module.finrank k U = 27 * 13)
+  (hB : Module.finrank k B = 11) (π : (FP.Rank.Point FP.Rank.Cubic.F → k) →ₗ[k] T)
+  (quotient : π.ker ≤ Submodule.span k (Set.range (FP.Rank.Cubic.extend k ∘ FP.Rank.dirs FP.Rank.Cubic.card)))
+  (global : ∀ (i : Fin 524), π (FP.Rank.Cubic.extend k (FP.Rank.columns FP.Rank.Cubic.card i)) ∈ ev.range) {m : ℕ}
+  (d : Fin m → ℤ) (s : Fin m → ℕ) (deg : ℤ) (degpos : 0 < deg)
+  (base : Module.finrank k ↥ev.ker = ∑ i, FP.Descent.lineSections (d i)) (cover : Module.finrank k ↥evB.ker = ∑ i, s i)
+  (vanish : ∀ (i : Fin m), deg * d i < 0 → s i = 0) {n : ℕ} (c : Fin n → ℤ)
+  (one : ∑ i, FP.Descent.lineSections (c i) = 1)
+  (split :
+    ∀ (i : Fin n),
+      c i = 0 →
+        (∀ (j : Fin n), j ≠ i → c j < 0) → ∃ p q, (∀ (v : HB), q (evB v) = ev (p v)) ∧ ∀ (y : T), q (pull y) = y)
+  (e : ℕ) (epos : 1 ≤ e) (a : k) (unit : a ≠ 0) (Good : ℕ → Prop) (start : Good 1)
+  (step :
+    ∀ (j : ℕ),
+      1 ≤ j →
+        j ≤ e →
+          Good j →
+            ∃ v,
+              (j < e → evB v = 0) ∧
+                (j = e → evB v = a • pull (π (FP.Rank.Cubic.extend k FP.Rank.Cubic.errorColumn))) ∧
+                  (j < e → v = 0 → Good (j + 1))) :
+  False
+Checked 5213 declarations from 80 modules. Permitted axioms [propext, Classical.choice, Quot.sound].
+Source SHA-256
+8f01058e668e288ec09d949a4c7de20f136b1c2900a4470bf3878e84cc9cbc74 Asymptotic.lean
+5f3d061809df6705cff72c5138d71864e4f188e974274c431932920d8275cae0 Binary.lean
+dfbed159e41836d322773cfb7a7633b05354998b68295e16c15d17c0105216cf BinaryBase.lean
+d89a74925f92e6dad4bbf422b0604bf0820848b341a3f44e29787f8067cc80df BinaryBounds.lean
+5cf524d3fc5ce104c2074da7e0e68e70fdbbc62b93660cc2fa4a05aeea1448aa BinaryCharge.lean
+c4cd32675ae0f26f6a732d5749d78677f034002d2edbb5373e646b77602a9498 BinaryDifferent.lean
+6f9172af3cb86f50cb64524fa3896f56fb2e5a2e244ac43ceeccdca03b3047f8 BinaryError.lean
+2576181fa57933b2779e92b9d49256081cdf3feb9b4ce5424728254fbe31dbd3 BinaryF.lean
+8ac34d965d85d62fa4a82a75dec85b54195d32f09f096372b39de630c66f104a BinaryLocal.lean
+640443fcf34b6662b03e653252b573de1d39168578c853083cdf2a059430ac68 BinaryNear.lean
+bc89999e625824858588740ade9cff2757c615b58d763bc73ca04f01f3e283de BinaryOrdinary.lean
+0e26a3a1c02196e0eb31ffd5790f2da4e96b50b19ab7b35fe27d7431b62081ca BinaryPart.lean
+2744699c8bf852b67ffbfd09c002b5e18e08dcd9c573eaa5938bfccb4df6de5d BinarySame.lean
+333d5024f2ec5549eaacf635235bb87157a86b0b9dc0b20e5db410d08aa819ec Blocks.lean
+0d7d82c04635073d7a9176798b6723dc1f41da8509081c5a42f438f46ec3503a BoundaryPencil.lean
+2603654495d21df80d474287a56d40945d37e781d7b05499c5e1c32dec68ec53 Centers.lean
+aa4a93e66ffe618426d74f38f9bec64d71cb537db8460ec4ce9fd1ce4dca3d77 Costs.lean
+f7e7b76d5913ae02e6930e1c41e3402b1d3f40efa33b24392265ffa310da03c2 Descent.lean
+6983a71ad8d76fb31bf68a46ae54353ff50adde7e1776bfa551b5123d6a8e46c FiveBuckets.lean
+3e6c9f95f6345366112849fcb110b50f01752007c176dcbe3886c0a9b1fa3ecb FiveField.lean
+252e4482aeccc6b72606bc9c8f8894da86d304c01c5fd098ecaea84e9cc18b7c FiveGeometry.lean
+991af79b7e0a55c92548029315f45542126c46e516a0ff9a73371912e85194be FiveGroup.lean
+5d9023a5223ffec3cd12179fcc0ce1db835c8d3f05710e977edb716ed3bad297 FiveOrder.lean
+b99047f66fcf5767273a77fbd197888e0f95440baf162ebf8e234fa406356aca FivePruning.lean
+aae0f3fc6d8d0f993d2ad43c0df9549ed67136e82665c463577eb48ce573903a FiveRead.lean
+114e59dca0227f210755f4f5b681174e3ef4843a4ceff6166d330d0bc9185df9 FiveRealization.lean
+56fa26c4e1fa514f8e55cc27b7858099599e74ded9639f8e698b6400c638bcd9 FiveReduction.lean
+bc198c79c45c8dde65fc2a6951df27f4e871af17b09da2fa321698649b20c93e FiveScan.lean
+0c10897ce0f775233957d74bbecbfb82102fb301fc1f8264e65a96fd199be29b FiveTable.lean
+5b256140f14cc236d9c5d2a3963a494336741b0ee379ec0f492cd68731973bec FiveValues.lean
+b90e4026cf7ffbebd6ed0eae63475ebce3800868f7fd92d6ea05b7512dd7b90d FiveWords.lean
+1a71ce1fe7dfb932e5160f3434b32458a495283744a9ba7ee5b35001a58f3d3f Four.lean
+a1bcbfe142fcdb12f2da5ccf9de0fa131d2c7bbfd2229e53cc2c1e03fe6dee5f Immersion.lean
+66ebdea529b81ac3a19d47ef2159d2b7ea385c3e1b65614ea0895201471b2d11 IncidenceField.lean
+71014e6f70863ac92fbc11e4c017da01775495c0412f484f980e9c3d03c8dc27 Intersection.lean
+cfcf7ff036cc251ddf4f611e4f51d3afacf4ce79a96f95a23fad8a5e4a168ec7 LogBound.lean
+488bb79c205707f95c97263fcbd70aedc57fbc5671372c7691f0e3dc6a334128 Matching.lean
+c64e393cdc9dccda2affd21d95726f7b8be8f67f8201fdcd2c089fdc8829ac25 Nonlifting.lean
+24cf9faadcbe4c62fb76d56592067734dcce4deeb248de0866f9078445555c3e Numerical.lean
+e6c2e59df261eb3cd3832a8813ade10b2530956bd78d0255db190adcc34b4125 Obstruction.lean
+991a69e0eaedfddcc3cbc4b8dafa590f66d24959112ddbe681fdbd8fe97e28ab Pencil.lean
+338c476b6a5c10ff41aee8c5386a26d76317b09708794df8b67d45090938463f ProjectLift.lean
+e44b19f3c5a910a9acc7439c99f5c50fe5c1814a700e0ac7e2b945d26d460183 ProjectLiftComponent.lean
+c79929802303aeed96ee4b7e07d401697584c61144e4df573f4037471e2b4b04 ProjectLiftContacts.lean
+dad7e2a56d204fbcbb6b9ef91dff46159f60d0ab4319babe96493574e61a748f ProjectLiftData.lean
+56d2198cb6660ff787e423479efc581a3966a5b2c944274504cacd33f42c009d ProjectLiftDiv.lean
+2df49c4eefe3269e6f3a5cae3e2aa1d1eb22e8653a0e78942f99588053a404c9 ProjectLiftForms.lean
+470bddb7a78b3adcf644ad056f2ec57dd0760771cb636b55ec916bdc62a9aceb ProjectLiftFrame.lean
+dcbd2137f7617a13bed05a80d6ff63701c5af5ce26a6190570a879e11f15081f ProjectLiftGraph.lean
+815af834ea85dba00eb48d826a05cc3dd584d75d2a73550ba64347d83fcdebb7 ProjectLiftLocal.lean
+fd2ba8e6bf13ef416d30b7a54f8d87f0f62fe9860b4c33be40c83d743d629b4f ProjectLiftParam.lean
+88970613b3e96c36710167a2ca028ac45b1857ed4332ef10dc9ac7e73c03fcca ProjectLiftRatio.lean
+385b670612c75b9b5476adb2d72e16130bc2a9b8f5db8655a5da0f11cba0be8a ProjectLiftReduction.lean
+3faeeb33ae97ca3e85f8ddb32531890a3c34658605e3b1f4534bddc8f514fb15 ProjectLiftSigns.lean
+27778dbae432b23c6325e4ace0356dcf1e50a255d4c22d2991f1718ae3527f72 ProjectLiftSpecial.lean
+33a84089c754740fd4f0855de61f7ea204084ba999dd4bd020ae50bdcbe439e2 Projected.lean
+e3f636a041e0fefa86462b8eeef464c56aed0f8a243849005a7be62874538305 Rank.lean
+f29c3f04d5e6f0e4966d5d84f5096fe24da1f2d3a2adc337893a56fd652659ac RankCoordinates.lean
+fe1aa1593a581f98e50a6ebc934ae62e9043cb863d8a8bfdf0caa1ccd285f9e7 RankCore.lean
+68bf93667d8838d9a1a55b75ce801610b16c44abc10f8984dea0ca653814bfe0 RankElim.lean
+9c0a353946a5b38ba240046d3605d6bf8a24592c26918dfc3af5b1180d921053 RankError.lean
+43ad36126d89b191fe504fb1b8ea8d2b28a47869e98bc08bd3e91039d9f4a132 RankExtension.lean
+d95a3e1462680c5e35256c1c7cfed2a6d177a5f93657f1a574c7b42b4961025b RankExtras.lean
+93b5b86f25fa70766d7218abba9fe4794e5e17567331140bf8c64daaf0d9d392 RankField.lean
+0b2ae3dcb49d052d3b80ac6a434ee2a75a6bd9dc2c7e080b5961d2a47d62e8c8 RankGrades.lean
+18f5df49f633c09ad831add1e8fe0d24d69b88c0214bd993526eb37efdb77c75 RankInitial.lean
+0d373096ffac27caa8fbae6a16e8f8933463820b1daffddd96eae1a6369f69a5 RankNumbers.lean
+b49b9b037b965ea195d86833af4daf1ad5f031355d1513ac4175257487d01496 RankReduction.lean
+52f9b8877651afc4953b027c86c982fa71dce6644c1ec834ff2dbe33e35f75e0 Sample.lean
+b5b63e979ce3351af33fdb38fffe013929fc22979bfc92e2ccd4f093050a6a5f SampleClique.lean
+99a6ed04c40f20fdbd12ba2687087f4d9d71f5239e631bbe65dc4192ad6ff8a0 SampleEdges.lean
+0076ce4d45ca8a437f4cc56fb232842fd82d8357f8bbd80eaa67ae3369aaf20b SampleF.lean
+ca05be77e587bd3b20fa24cfaabd8a3771885a6cf9b6709055d8183bc6b708f2 SampleGraph.lean
+f3a9f75d9ee21ac6dee3d8a4c190121814a80df2e9c4488e182ce12346ce15e9 Seven.lean
+0521c9969215fb8656a1017ff6b932746a3ef96ab1c172d228f7c82febe1300c Small.lean
+9eaa477c4dbf0feae9eb772e083f4bca173027e98a2e3366e5a820d8a7c2ee61 SpecialMap.lean
+e4002d71faef847a89390b6b9d6aa7e5e44d15fb147dfad998f53735e859ffee Specialization.lean
+a34a959fed91baeb46da09749c022808218b556f376efe7a739e5e03a5532ee6 Ties.lean
+160535f9d0c17683f7e8734f81160be1f79b79d8719e6b423cad91d180ab7bc3 Uniform.lean
+03b32b9a7eb3765d73b64ce2800dc66cfd571855f81fa98f91bbeab6eb86b787 Verify.lean
