@@ -1,0 +1,728 @@
+% Compile with latexmk -pdf proof.tex. No auxiliary files from the paper are required.
+\documentclass{amsart}
+\usepackage{amssymb,mathtools,booktabs,array,enumitem,xcolor}
+
+\definecolor{LinkBlue}{HTML}{1F4E79}
+\definecolor{CiteWine}{HTML}{7A1E3A}
+\definecolor{UrlTeal}{HTML}{006D77}
+\usepackage[
+  colorlinks=true,
+  linkcolor=LinkBlue,
+  citecolor=CiteWine,
+  urlcolor=UrlTeal,
+  bookmarksnumbered=true,
+  bookmarksopen=true,
+  unicode=true
+]{hyperref}
+\hypersetup{
+  pdftitle={A logarithmic bound for the number of marks},
+  pdfauthor={Valery Alexeev}
+}
+
+\setlist{itemsep=2pt,topsep=4pt}
+\setlength{\emergencystretch}{1.5em}
+\renewcommand{\thesection}{A}
+\numberwithin{equation}{section}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem*{acknowledgments}{Acknowledgments}
+\newtheorem*{aiacknowledgment}{AI acknowledgment}
+
+
+\newcommand{\cA}{{\mathcal A}}
+\newcommand{\cE}{{\mathcal E}}
+\newcommand{\cK}{{\mathcal K}}
+\newcommand{\cL}{{\mathcal L}}
+\newcommand{\cO}{{\mathcal O}}
+\newcommand{\cT}{{\mathcal T}}
+\newcommand{\cY}{{\mathcal Y}}
+\newcommand{\cZ}{{\mathcal Z}}
+\newcommand{\bF}{{\mathbb F}}
+\newcommand{\bP}{{\mathbb P}}
+\newcommand{\bQ}{{\mathbb Q}}
+\newcommand{\bR}{{\mathbb R}}
+\newcommand{\bZ}{{\mathbb Z}}
+\newcommand{\oM}{{\overline M}}
+\DeclareMathOperator{\PGL}{PGL}
+\DeclareMathOperator{\Tr}{Tr}
+\newcommand{\wt}{\widetilde}
+\newcommand{\wh}{\widehat}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cc}{^{\mathrm c}}                 % complement of a set of labels
+\newcommand{\symd}{\mathbin{\triangle}}        % symmetric difference
+\newcommand{\qc}{\eta}                         % quadratic character
+\newcommand{\kk}{\kappa}                       % (q+1)/2
+\newcommand{\file}[1]{\texttt{#1}}
+\title{A logarithmic bound for the number of marks}
+\author{Valery Alexeev}
+\date{December 27, 2026}
+\begin{document}
+\maketitle
+
+This supplement proves the bound on $n_0(p)$ stated in the introduction
+to \emph{Counterexamples to the F-conjecture in positive characteristic}.
+We use the notation of that paper. References with a numerical prefix
+are to the paper and those with prefix A are internal.
+
+\section{Projections of the paired power curves}
+
+We retain a small number of pairs of marks of the curve $f_q$ of
+Section~3. The result holds for prime powers. Taking $q=p$ gives
+\[
+  n_0(p)\le 2\left\lceil\frac{2}{(0.0105)^2}\log(420p)\right\rceil
+   \qquad(p\ge140\,000\,000),
+\]
+where $\log$ denotes the natural logarithm.
+
+\begin{theorem}\label{thm:asymptotics}
+Let $q$ be an odd prime power, $q\ge140\,000\,000$, and put
+\[
+   \beta=0.0105,\qquad m=\left\lceil\frac{2}{\beta^2}\log(420q)\right\rceil .
+\]
+There are $m$ pairwise nonproportional linear forms $L_i$ over $\bF_q$ such that
+the $2m$ sections $\pm L_i^{(q-1)/2}$ define a curve on $\oM_{0,2m}$
+having negative degree against an integral F-nef divisor. The map can be chosen
+to admit no lift to characteristic zero, even after a finite cover.
+\end{theorem}
+
+The point of this estimate is that it applies to projections of the same explicit
+family in each characteristic. We first give a sufficient condition on a collection
+of partitions into two blocks. We then choose the forms at random. We can afford
+to omit a small number of the rational parameters when defining the divisor.
+
+\subsection{The blocks}
+Let $V$ be a set of $n=2m$ labels arranged in $m\ge8$ pairs. For $Y\subseteq V$ put
+$\mu(Y)=4\abs Y/n$, its \emph{normalized size}. In this section a \emph{direction}
+is a partition of $V$ into two complementary \emph{blocks}, each containing one
+label of every pair. In \S\ref{asym:sample} such partitions will arise at points
+where none of the chosen forms vanishes. Thus $\mu(Z)=2$ for a block $Z$.
+Take any collection of directions. We impose the
+following bounds for every choice of blocks $Z_1,\ldots,Z_j$ of distinct directions.
+All terminating decimals in these bounds and in the proof are exact.
+The program \file{check.py} checks the numerical estimates
+in this section using rational arithmetic.
+\begin{equation}\label{asym:bounds}
+\begin{array}{c|cccc}
+ j&2&3&4&5\\\hline
+ \mu(Z_1\cap\dots\cap Z_j)
+    &[1-\beta,1+\beta]&[0.486,0.514]&[0.234,0.266]&[0.105,0.145]
+\end{array}
+\end{equation}
+
+Call a set of blocks \emph{compatible} if it contains no complementary blocks.
+A nonempty intersection of at most $j$ blocks, $2\le j\le5$, has normalized size
+at least the lower bound in column $j$, since the blocks are compatible and the
+lower bounds decrease with $j$.
+
+As in \S8.2.1, let $\cE$ consist of the intersections
+$E=Z\cap W$ of two blocks of different directions.
+By \eqref{asym:bounds}, $E$ crosses every block of any other direction.
+Thus $E$ determines $Z,W$, its \emph{defining blocks}. For $E\ne F$ in $\cE$ we have
+\begin{equation}\label{asym:EF}
+   \mu(E)\ge0.9895,\qquad
+   \mu(E\cap F)\le\begin{cases}
+        0.514&\text{in general},\\
+        0.266&\text{if $E,F$ have no common defining block},
+   \end{cases}
+\end{equation}
+since $E\cap F$ is empty or the intersection of three or four compatible blocks.
+
+\subsection{The divisor}
+The \emph{centers} are the blocks. Fix the constants
+\[
+   \tau=0.0405,\qquad\lambda=0.4,\qquad\theta=0.0057,\qquad\rho=0.196,
+\]
+and the function $L(x)=\max(0,\tau-x)$, which is convex, non-increasing and $1$-Lipschitz. Note
+that $\theta=\lambda\tau-\beta$. For $E\in\cE$ and $Y\subseteq V$ put
+$u_E(Y)=L\bigl(\mu(E\setminus Y)\bigr)$. For $I\subseteq V$ and a
+block $Z$ crossed by $E$ put
+\[
+   v_Z^E(I)=\max\bigl\{L\bigl(\mu(E\cap Z\cap I)\bigr),\ L\bigl(\mu(E\setminus(Z\cup I))\bigr)\bigr\}.
+\]
+If $E$ does not cross $Z$, set $v_Z^E(I)=0$.
+The function $u_E(Y)$ equals $\tau$ if $E\subseteq Y$ and decreases linearly to zero
+as the normalized size of the part of $E$ outside $Y$ increases to $\tau$.
+We call the two terms in the maximum defining $v_Z^E$ the first and second
+\emph{clauses}. A split $\{I,I\cc\}$
+has the following \emph{entries}, with costs $c$ and corrections $\gamma$.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+entry&cost $c$&correction $\gamma$\\\midrule
+ordinary, at a side $Y\in\{I,I\cc\}$&$\mu(Y)$&$\lambda\sum_{E\in\cE}u_E(Y)$\\[4pt]
+center, at a block $Z$&$1+\mu(I\symd Z)$&$\theta+\lambda\sum_{E\in\cE}v_Z^E(I)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+As in \S8.2.1, we identify the center entries of $I$ at $Z$ and
+of $I\cc$ at $Z\cc$. An entry is \emph{retained} if its cost exceeds the minimal cost of
+an entry of the same split by at most $\rho$. Define
+\begin{equation}\label{asym:binh}
+   h(I)=\min\{c(e)-\gamma(e):\ e\text{ a retained entry of }\{I,I\cc\}\}.
+\end{equation}
+This is a symmetric function. We will see that corrections of retained entries are smaller than
+$\rho$. Discarding the other entries keeps the sums in the corrections under control.
+
+\begin{lemma}\label{asym:binbasic}
+\begin{enumerate}
+\item $h(I)$ is at most the minimal cost of an entry of $\{I,I\cc\}$. In particular
+$h(Y)\le\mu(Y)$.
+\item $h(\{i\})=4/n$ for every label $i$.
+\item $h(Z)\le1-\theta$ for every block $Z$.
+\item The divisor $10^4n\,D_h$ is integral.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) An entry of minimal cost is retained, and corrections are nonnegative. (2) The ordinary entry
+at $\{i\}$ costs $4/n$ and has correction zero, as $\mu(E\setminus\{i\})>\tau$ for all $E$. All
+other entries cost at least $3-4/n$ and are not retained. (3) The center entry of $Z$ at $Z$ costs
+$1$, which is the minimal cost, and its correction is at least $\theta$. (4) Costs have denominator dividing $n$. Moreover
+$10^4\theta$ and $10^4\lambda\tau$ are integers, and every normalized size is a
+multiple of $4/n$. Thus $10^4n$ clears all denominators.
+\end{proof}
+
+\subsection{Bounds for the corrections}\label{asym:active}
+\begin{lemma}\label{asym:retained}
+\begin{enumerate}
+\item If the ordinary entry at $Y$ is retained, then $\mu(Y)\le2+\rho/2=2.098$, and
+$\mu(Y\cap Z)\le(3+\rho)/2=1.598$ for every block $Z$.
+\item If the center entry of $I$ at $Z$ is retained, then $\mu(Z\setminus I)\le(1+\rho)/2=0.598$
+and $\mu(I\setminus Z)\le0.598$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+A retained entry costs at most $\rho$ more than any other entry of its split. In (1) compare with
+the ordinary entry at $Y\cc$, of cost $4-\mu(Y)$, and with the center entry of $Y$ at $Z$, of
+cost $1+\mu(Y)+2-2\mu(Y\cap Z)$. In (2) compare with the ordinary entries at $I$ and $I\cc$, using
+$\mu(I)=2-\mu(Z\setminus I)+\mu(I\setminus Z)$.
+\end{proof}
+
+Let the ordinary entry at $Y$ be retained. We say that $E\in\cE$ is \emph{active} at $Y$ if
+$u_E(Y)>0$, that is, $\mu(E\setminus Y)<\tau$. Let $\Gamma_Y$ be the graph whose vertices are the
+blocks and whose edges are the active sets, each joining its two defining blocks.
+
+\begin{samepage}
+\begin{lemma}\label{asym:graph}
+Let the ordinary entry at $Y$ be retained.
+\begin{enumerate}
+\item Every vertex of $\Gamma_Y$ has at most two neighbors, and two neighbors of a vertex are not
+complementary.
+\item Five active sets cannot intersect pairwise. In particular every label lies in at most four
+active sets.
+\item $\sum_{E\in\cE}u_E(Y)\le4\tau$.
+\end{enumerate}
+\end{lemma}
+\end{samepage}
+
+\begin{proof}
+(1) Let $Z$ be a vertex. If two complementary blocks $W,W\cc$ are neighbors of $Z$, the active
+sets $Z\cap W$ and $Z\cap W\cc$ cover $Z$, so $\mu(Z\cap Y)>2-2\tau$. If $W_1,W_2,W_3$ are
+neighbors of pairwise different directions, the three active sets cover $Z$ except for
+$Z\cap W_1\cc\cap W_2\cc\cap W_3\cc$, so $\mu(Z\cap Y)>2-0.266-3\tau$. Both contradict
+Lemma~\ref{asym:retained}(1), as $2-0.266-3\tau=1.6125$.
+
+(2) Suppose $E_1,\dots,E_5$ are active and intersect pairwise. Then the set of their defining
+blocks is compatible, since complementary blocks would define disjoint sets. Any
+four of the $E_i$ have a union of normalized size less than $\mu(Y)+4\tau\le2.26$. We show that
+some four of them have a larger union.
+
+The five sets are the edges of a graph with maximal degree at most two, by (1), whose components
+are therefore paths and cycles. Write $P_v$ and $C_v$ for the path and the cycle with $v$ vertices.
+If four of the edges are disjoint, then by \eqref{asym:EF} the union of the corresponding sets has
+size at least $4\cdot0.9895-6\cdot0.266>2.36$. Otherwise four of the five edges form one of the
+graphs
+\[
+   P_5,\qquad C_3+P_2,\qquad P_4+P_2,\qquad P_3+P_3 ,
+\]
+where $+$ denotes disjoint union. Indeed, a component with at least five vertices contains $P_5$. Also
+a component $C_3$, $C_4$ or $P_4$ leaves at least one edge in another component, which gives
+$C_3+P_2$ or $P_4+P_2$. If all components are $P_2$ or $P_3$, there are either two components
+$P_3$ or four disjoint edges.
+
+Let $\Gamma$ be one of these four graphs, with $v\le6$ vertices $Z_1,\dots,Z_v$, and let
+$s_i$ be $1$ or $-1$ according as a uniformly chosen label lies in $Z_i$ or in $Z_i\cc$.
+A label lies in the union of the four sets if and only if $s_i=s_j=1$ for some edge $ij$.
+Passing to the partner of a label reverses all its signs, so the distribution is invariant
+under simultaneous reversal. Hence the normalized
+size of the union is the expectation of
+\[
+   G(s)=2\,\ind\{s_i=s_j=1\text{ for some edge }ij\}+2\,\ind\{s_i=s_j=-1\text{ for some edge }ij\}.
+\]
+The monomials $s_J=\prod_{i\in J}s_i$ are orthogonal for the uniform measure on the
+cube $\{1,-1\}^v$. Write $G=\sum_J\wh G(J)s_J$, where
+\[
+   \wh G(J)=2^{-v}\sum_{s\in\{1,-1\}^v} G(s)s_J,\qquad
+   c=\wh G(\emptyset),\qquad a_j=\sum_{\#J=j}\abs{\wh G(J)} .
+\]
+Only even $j$ occur since $G$ is even. For the distribution given by the labels,
+$\mathbb E(s_is_j)=\mu(Z_i\cap Z_j)-1$ for $i\ne j$, by reversal. Hence the
+absolute value of a second moment is at most $\beta$. Each of the sixteen sign
+patterns on four vertices has probability within $0.016/4$ of $1/16$ by
+\eqref{asym:bounds}, so the fourth moments on distinct vertices have absolute value
+at most $0.064$. For the sixth moments we use $1$. Thus the normalized size of
+the union is at least $b=c-\beta a_2-0.064a_4-a_6$. Summing over at most $64$
+sign vectors gives the following table.
+\begin{center}
+\begin{tabular}{@{}lrrrrc@{}}
+\toprule
+graph&$16c$&$16a_2$&$16a_4$&$16a_6$&$b$\\\midrule
+$P_5$&$38$&$44$&$10$&$0$&$18449/8000$\\
+$C_3+P_2$&$40$&$32$&$8$&$0$&$2447/1000$\\
+$P_4+P_2$&$40$&$56$&$16$&$0$&$9597/4000$\\
+$P_3+P_3$&$39$&$55$&$19$&$1$&$72413/32000$\\\bottomrule
+\end{tabular}
+\end{center}
+In all cases the union is larger than $2.26$, a contradiction.
+
+(3) Let $k$ be the number of active sets $E_1,\dots,E_k$, and $u=\sum_i u_{E_i}(Y)$. We have
+$\mu(E_i\cap Y)=\mu(E_i)-\tau+u_{E_i}(Y)$. By the Cauchy--Schwarz inequality for the function
+$x\mapsto\sum_i\ind\{x\in E_i\}$ on $Y$,
+\[
+  \bigl((0.9895-\tau)k+u\bigr)^2\le\Bigl(\sum_i\mu(E_i\cap Y)\Bigr)^2\le\mu(Y)\sum_{i,j}\mu(E_i\cap E_j).
+\]
+By (1) an edge shares a vertex with at most two other edges, so by \eqref{asym:EF}
+\begin{equation}\label{asym:CS}
+  \bigl((0.9895-\tau)k+u\bigr)^2\le2.1\,k\,\bigl(1.0105+2(0.514-0.266)+0.266\,(k-1)\bigr).
+\end{equation}
+This fails for $k=8$ even with $u=0$, since the left side is at least
+$0.900601\,k^2$ and the right side equals $0.5586\,k^2+2.60505\,k$.
+Dividing by $k^2$ excludes all larger $k$ as well. For $k=7$ we obtain
+$u<0.114<4\tau$. For $k\le4$ the claim is trivial. Let $k=5$ or $6$. By (2) some two active sets $E_1,E_2$ are
+disjoint. At most two edges other than $E_1$ share a vertex with $E_1$, so there is a third active
+set $E_3$ without a common defining block with $E_1$. By \eqref{asym:EF},
+\[
+   \mu(E_1\cup E_2\cup E_3)\ge3\cdot0.9895-0.266-0.514=2.1885>\mu(Y)+2\tau .
+\]
+Hence $\sum_{i\le3}\mu(E_i\setminus Y)>2\tau$, and $u<3\tau-2\tau+(k-3)\tau\le4\tau$.
+\end{proof}
+
+\begin{lemma}\label{asym:centreactive}
+Let the center entry of $I$ at $Z$ be retained. Then at most one $E$ crossing $Z$ has
+$\mu(E\cap Z\cap I)<\tau$, and at most one has $\mu(E\setminus(Z\cup I))<\tau$. In particular
+$\sum_Ev_Z^E(I)\le2\tau$.
+\end{lemma}
+
+\begin{proof}
+Let $E\ne F$ cross $Z$. Then $E\cap Z$ and $F\cap Z$ are intersections of three compatible
+blocks, and $E\cap F\cap Z$ is empty or an intersection of at least four. If both had
+$\mu(\,\cdot\cap Z\cap I)<\tau$, then
+\[
+   \mu(Z\setminus I)>2\cdot0.486-0.266-2\tau=0.625,
+\]
+contradicting Lemma~\ref{asym:retained}(2). The second statement is the first one for $I\cc$ and
+$Z\cc$.
+\end{proof}
+
+\begin{corollary}\label{asym:limits}
+The correction of a retained ordinary entry is at most $\gamma_{\rm o}=4\lambda\tau=0.0648$, and
+the correction of a retained center entry is at most
+$\gamma_{\rm c}=\theta+2\lambda\tau=0.0381$.
+\end{corollary}
+
+\subsection{The F-inequalities}\label{asym:binf}
+\begin{proposition}\label{asym:binfnef}
+The divisor $D_h$ is F-nef.
+\end{proposition}
+
+Fix a partition into flags $A,B,C,D$. For each pair split choose a retained
+entry attaining the minimum in \eqref{asym:binh}. We use the notation of
+\S8.2.2 for the total costs and corrections of the pair and flag
+entries. We choose the flag entries separately in each case.
+
+\begin{lemma}\label{asym:binprinciple}
+Suppose that $c_{\rm pairs}-c_{\rm flags}+\rho>\gamma_{\rm pairs}$. Then \textup{(2.3)} holds if
+\begin{equation}\label{asym:bingoal}
+   \gamma_{\rm flags}+c_{\rm pairs}-c_{\rm flags}\ \ge\ \gamma_{\rm pairs}
+\end{equation}
+can be proved under the additional assumption that the four flag entries are retained.
+\end{lemma}
+
+\begin{proof}
+The left-hand side of \textup{(2.3)} is $c_{\rm pairs}-\gamma_{\rm pairs}$. If the flag entries are
+retained, the right-hand side is at most $c_{\rm flags}-\gamma_{\rm flags}$ by \eqref{asym:binh}. If
+one of them is not retained, its split has an entry cheaper by more than $\rho$, and by
+Lemma~\ref{asym:binbasic}(1) the right-hand side is less than
+$c_{\rm flags}-\rho<c_{\rm pairs}-\gamma_{\rm pairs}$.
+\end{proof}
+
+In all cases except the last we have $c_{\rm pairs}\ge c_{\rm flags}$, and
+$\gamma_{\rm pairs}\le3\gamma_{\rm o}=0.1944<\rho$ by Corollary~\ref{asym:limits}. In
+\S\ref{asym:bindifferent}, $c_{\rm pairs}-c_{\rm flags}\ge-2\beta$ and
+$\gamma_{\rm pairs}\le\gamma_{\rm o}+2\gamma_{\rm c}=0.141$. Thus we may assume the flag
+entries retained and prove \eqref{asym:bingoal}. The ordinary sides of pair splits
+choose edges of the complete graph on $A,B,C,D$, at most one of each opposite pair.
+Three such edges form a triangle or a star, and two meet in a vertex.
+For a center entry we can always take either side of its split, complementing
+the center when we pass to the other side.
+
+\subsubsection{No center entry, sides \texorpdfstring{$AB,AC,BC$}{AB, AC, BC}}
+Take the ordinary entries at $A,B,C$ and $ABC$. Then $c_{\rm pairs}=c_{\rm flags}$, and we show that
+for every $E$
+\[
+   u_E(AB)+u_E(AC)+u_E(BC)\ \le\ u_E(A)+u_E(B)+u_E(C)+u_E(ABC).
+\]
+Every label of $E$ lies outside at least one of $AB,AC,BC$, and $\mu(E)>3\tau$, so at most two
+terms on the left are positive. A single positive term is at most $u_E(ABC)$, since $L$ is
+non-increasing. If $u_E(AB)$ and $u_E(AC)$ are positive, let $b,c,x$ be the normalized sizes of
+$E\cap B$, $E\cap C$, $E\setminus ABC$. Then the inequality $L(x+c)+L(x+b)\le L(x)+L(x+b+c)$, which
+holds by convexity, says that $u_E(AB)+u_E(AC)\le u_E(ABC)+u_E(A)$.
+
+\subsubsection{No center entry, sides \texorpdfstring{$AB,AC,AD$}{AB, AC, AD}}
+Take the ordinary entries at the flags. Then $c_{\rm pairs}-c_{\rm flags}=2\mu(A)$, and we may assume
+$2\mu(A)<3\gamma_{\rm o}$, that is, $\mu(A)<0.0972$. Let $E$ be active at $AB$ and $F$ at $AC$. Then
+$E\ne F$, since otherwise $\mu(E\setminus A)<2\tau$, which is impossible because $\mu(E)\ge0.9895$. If $E\cap F\ne\emptyset$, then
+$\mu(E\cap F)\ge0.234$. But $E\cap F$ is contained in $(E\setminus AB)\cup(F\setminus AC)\cup A$, of
+size less than $2\tau+0.0972$. So sets active at different sides are disjoint, and by
+Lemma~\ref{asym:graph}(2) every label of $A$ lies in at most four sets active at one of the three
+sides. Since $L$ is $1$-Lipschitz, $u_E(AB)\le u_E(B)+\mu(E\cap A)$, and similarly for the other
+sides. Summing over the active sets,
+\[
+   \gamma_{\rm pairs}\le\gamma_{\rm flags}+4\lambda\mu(A)\le\gamma_{\rm flags}+2\mu(A).
+\]
+
+\subsubsection{One center entry}
+Let the pair entries be the center entry of $AB$ at $Z$ and the ordinary entries at $BC$ and
+$BD$. Take the center entry of $A$ at $Z$ and the ordinary entries at $B,C,D$. Using
+$\mu(AB\symd Z)-\mu(A\symd Z)=2\mu(B\setminus Z)-\mu(B)$, we obtain
+\[
+   c_{\rm pairs}-c_{\rm flags}=2\mu(J),\qquad J=B\setminus Z .
+\]
+Put $B'=B\cap Z$. We first replace $B$ by $B'$ in the pair entries, at a total cost of at most
+$5\lambda\mu(J)=2\mu(J)$ in the corrections, and then compare. We do not require that the entries obtained after this replacement be retained.
+
+\emph{The center entry.} For $E$ crossing $Z$, the first clause of $v_Z^E$ is the same for $AB$ and
+$AB'$, and the second clause decreases by at most $\mu(E\cap J)$ when $AB$ is replaced by $AB'$.
+By Lemma~\ref{asym:centreactive} the second clause of $v_Z^E(AB)$ is positive for at most one $E$.
+Hence
+\begin{equation}\label{asym:onec1}
+   \sum_Ev_Z^E(AB)\le\sum_Ev_Z^E(AB')+\mu(J).
+\end{equation}
+
+\emph{The ordinary entries.} Let $\cA_C$ and $\cA_D$ be the families of
+sets $E\in\cE$ active at $BC$ and $BD$, respectively. Form a bipartite
+graph on disjoint copies of $\cA_C$ and $\cA_D$, joining $E\in\cA_C$ to
+$F\in\cA_D$ if $(E\cap F)\setminus Z\ne\emptyset$. Choose a maximal
+matching. For a matched pair $(E,F)$ the set $(E\cap F)\setminus Z$ is a
+nonempty intersection of at most five blocks, so its size is at least $0.105>2\tau$. A label of
+this set which is not in $J$ is not in $B$, hence it is missing from $BC$ or from $BD$. Therefore
+$\mu(E\setminus BC)+\mu(F\setminus BD)\ge\mu(E\cap F\setminus Z)-\mu(J\cap E\cap F)$, and
+\[
+   u_E(BC)+u_F(BD)\le2\tau-0.105+\mu(J\cap E\cap F)\le\mu(J\cap E\cap F).
+\]
+For an unmatched $E\in\cA_C$ we use $u_E(BC)\le u_E(B'C)+\mu(J\cap E)$, and similarly for unmatched
+$F\in\cA_D$. In this way every label $x\in J$ is charged once for every matched pair $(E,F)$ with
+$x\in E\cap F$ and once for every unmatched set containing it. The unmatched sets containing $x$
+are all on the same side, because the matching is maximal. If they are in $\cA_C$, the number of
+charges is at most the number of sets of $\cA_C$ containing $x$, which is at most four by
+Lemma~\ref{asym:graph}(2). Consequently
+\begin{equation}\label{asym:onec2}
+   \sum_E\bigl(u_E(BC)+u_E(BD)\bigr)\le\sum_E\bigl(u_E(B'C)+u_E(B'D)\bigr)+4\mu(J).
+\end{equation}
+
+\emph{Comparison.} By \eqref{asym:onec1} and \eqref{asym:onec2} it remains to prove, for every
+$E\in\cE$,
+\begin{equation}\label{asym:onec3}
+   v_Z^E(AB')+u_E(B'C)+u_E(B'D)\ \le\ v_Z^E(A)+u_E(B)+u_E(C)+u_E(D).
+\end{equation}
+If $E\subseteq Z$, then
+$\mu(E\cap A)\ge0.9895-\mu(Z\setminus A)\ge0.9895-0.598>\tau$ by Lemma~\ref{asym:retained}(2), so
+$u_E(B'C)=u_E(B'D)=0$. If $E\subseteq Z\cc$, then $E\cap B'=\emptyset$, so $u_E(B'C)=u_E(C)$ and
+$u_E(B'D)=u_E(D)$. Let $E$ cross $Z$. Then $v_Z^E(AB')\le v_Z^E(A)$. The first clause does not
+increase when $B'$ is added, and the second does not change, because $B'\subseteq Z$. Since
+$\mu(E\setminus Z)\ge0.486>2\tau$, at most one of $u_E(B'C)$, $u_E(B'D)$ is positive, say
+$u_E(B'C)>0$. Then $\mu((E\setminus Z)\setminus C)<\tau$, so $\mu(E\setminus(Z\cup A))>\tau$, and
+the second clause vanishes for $A$ and for $AB'$. With $x=\mu(E\cap Z\cap A)$ and
+$y=\mu(E\cap B')$,
+\[
+   v_Z^E(A)-v_Z^E(AB')=L(x)-L(x+y)=\min\{L(x),y\}\ \ge\ u_E(B'C)-u_E(C),
+\]
+because $u_E(B'C)\le L(x)$, the set $E\setminus B'C$ containing $E\cap Z\cap A$, and
+$u_E(B'C)-u_E(C)\le y$. This proves \eqref{asym:onec3}, and \eqref{asym:bingoal} follows.
+
+\subsubsection{Three center entries}
+Let the entries be those of $AB,AC,BC$ at $Z_1,Z_2,Z_3$. As every block contains exactly one label
+of each pair, so does $Z_1\symd Z_2\symd Z_3$. Now $AB\symd AC\symd BC=\emptyset$,
+so the triangle inequality for symmetric differences gives
+$c_{\rm pairs}\ge3+\mu(Z_1\symd Z_2\symd Z_3)=5$. The ordinary entries at the flags cost $4$, and
+$\gamma_{\rm pairs}<1$.
+
+\subsubsection{Two center entries of the same direction}
+Let the entries be those of $AB$ at $Z$ and of $AC$ at $W$, and the ordinary entry at $BC$. Since
+$(AB\symd Z)\symd(AC\symd W)\symd BC=Z\symd W$, we have $c_{\rm pairs}\ge2+\mu(Z\symd W)$. If $W=Z\cc$, this is $6$, and the ordinary
+entries at the flags cost $4$.
+
+Let $W=Z$. Take the center entries of $A$ and of $ABC$ at $Z$ and the ordinary entries at $B$ and
+$C$. Then $c_{\rm flags}=c_{\rm pairs}$. For $E$ crossing $Z$ put
+\[
+   \Delta_E=v_Z^E(A)+v_Z^E(ABC)-v_Z^E(AB)-v_Z^E(AC).
+\]
+\emph{We claim that $\Delta_E\ge0$.} Write $v_Z^E(I)=\phi(x(I),y(I))$, where
+$x(I)=\mu(E\cap Z\cap I)$, $y(I)=\mu(E\cap I\setminus Z)$ and
+\[
+   \phi(x,y)=\max\{0,\ \tau-x,\ \tau-\mu(E\setminus Z)+y\}.
+\]
+The function $\phi$ is convex in each variable. Moreover it is the maximum of a non-increasing
+function of $x$ and a non-decreasing function of $y$, and therefore, for $x\le x'$, the difference
+$\phi(x',y)-\phi(x,y)$ is non-decreasing in $y$. Adding the two coordinates of $b$ successively gives $\phi(p+b+c)-\phi(p+c)\ge\phi(p+b)-\phi(p)$ for $p\in\bR^2$ and $b,c\in\bR_{\ge0}^2$. Applying this
+with $p,b,c$ the values of $(x,y)$ on $A,B,C$ gives the claim.
+
+\emph{We further claim that if $u_E(BC)>0$, then $E$ crosses $Z$ and $\Delta_E+u_E(B)+u_E(C)\ge u_E(BC)$.} We
+have $\mu(E\cap BC)>0.9895-\tau$. By Lemma~\ref{asym:retained}(2) for the two center entries of the
+flags, $\mu(Z\setminus A)$ and $\mu(ABC\setminus Z)$ are at most $0.598$, so $E$ is contained
+neither in $Z$ nor in $Z\cc$. Let $a,b,c$ be the normalized sizes of the parts of $E\cap Z$ in
+$A,B,C$, and $b',c',d'$ those of the parts of $E\setminus Z$ in $B,C,D$. Then
+$a+d'\le\mu(E\setminus BC)<\tau$, and
+\[
+   v_Z^E(A)+v_Z^E(ABC)\ \ge\ L(a)+L(d')=2\tau-a-d' ,
+\]
+while $v_Z^E(AB)=\max\{L(a+b),L(c'+d')\}$ and $v_Z^E(AC)=\max\{L(a+c),L(b'+d')\}$. If at most one
+of these two is positive, then $\Delta_E\ge\tau-a-d'\ge u_E(BC)$. Now $b+c\ge\mu(E\cap Z)-\tau$
+and $b'+c'\ge\mu(E\setminus Z)-\tau$ are both larger than $2\tau$. So $L(a+b)$ and $L(a+c)$ are
+not both positive, and neither are $L(c'+d')$ and $L(b'+d')$. Hence, if both $v_Z^E(AB)$ and
+$v_Z^E(AC)$ are positive, then either they equal $\tau-a-b$ and $\tau-b'-d'$, and
+$\Delta_E\ge b+b'=\mu(E\cap B)\ge u_E(BC)-u_E(C)$, or they equal $\tau-c'-d'$ and $\tau-a-c$, and
+$\Delta_E\ge c+c'=\mu(E\cap C)\ge u_E(BC)-u_E(B)$.
+
+The two claims give \eqref{asym:bingoal}, the constants $\theta$ canceling.
+
+\subsubsection{Two center entries of different directions}\label{asym:bindifferent}
+Take the center entries of $AB$ at $Z$ and $AC$ at $W$, with $Z,W$ of
+different directions, and the ordinary entry at $BC$. For the flags take
+the four ordinary entries, so that $c_{\rm flags}=4$. The four cells
+$R,S,P,Q$ of \S8.2.4 now all belong to $\cE$.
+Every label lies in at least as many of the sets $AB\symd Z$, $AC\symd W$, $BC$ as of
+$Z\symd W$ (zero or one), and the difference is $0$ or $2$. Let $J$ be the set of labels for
+which it is $2$, and $\eps=\mu(J)$. Since $\mu(Z\symd W)=4-2\mu(R)\ge2-2\beta$,
+\[
+   c_{\rm pairs}-c_{\rm flags}=\mu(Z\symd W)-2+2\eps\ \ge\ 2\eps-2\beta .
+\]
+If $\eps\ge0.084$, this is at least $0.147>\gamma_{\rm pairs}$. So let $\eps<0.084$. Outside $J$ a label in $R$ or $S$ belongs to none of the three sets
+$AB\symd Z$, $AC\symd W$, $BC$. For a label of $BC$ outside $J$, membership
+in $AB,AC$ must agree with membership in $Z,W$, respectively. We obtain
+\begin{equation}\label{asym:bintie}
+   R\setminus J\subseteq A,\qquad S\setminus J\subseteq D,\qquad B\setminus J\subseteq P,\qquad
+   C\setminus J\subseteq Q .
+\end{equation}
+We bound the terms of $\gamma_{\rm pairs}$ by terms of $\gamma_{\rm flags}$ belonging to different pairs
+$(E,X)$ of a set $E\in\cE$ and a flag $X$.
+
+\emph{The cells $R$ and $S$.} By \eqref{asym:bintie}, $u_R(A)\ge\tau-\mu(R\cap J)$ and
+$u_S(D)\ge\tau-\mu(S\cap J)$.
+
+\emph{The ordinary entry at $BC$.} Let $u_E(BC)>0$. By \eqref{asym:bintie}, $R\cap BC\subseteq J$,
+so $\mu(E\cap R)<\tau+\eps<0.234$. As $E\cap R$ is an intersection of at most four blocks, it is
+empty. In the same way $E\cap S=\emptyset$. If a defining block of $E$ had a direction different
+from those of $Z$ and $W$, one of $E\cap R$, $E\cap S$ would be a nonempty intersection of three
+or four compatible blocks. Hence $E$ is one of the four cells, and so $E=P$ or $E=Q$. By
+\eqref{asym:bintie}, $P\cap C\subseteq J$ and $Q\cap B\subseteq J$, so
+\[
+   u_P(BC)\le u_P(B)+\mu(P\cap J),\qquad u_Q(BC)\le u_Q(C)+\mu(Q\cap J).
+\]
+
+\emph{The center entry of $AB$ at $Z$.} Let $E$ cross $Z$ and suppose the first clause of
+$v_Z^E(AB)$ is positive, i.e., $\mu(E\cap Z\cap AB)<\tau$. Since $R\setminus J\subseteq A$, we get
+$\mu(E\cap R)<\tau+\eps$, hence $E\cap Z\cap W=\emptyset$. As the direction of $Z$ is not a
+defining direction of $E$, this is only possible if $W\cc$ is a defining block, so $E\subseteq W\cc=P\cup S$.
+By \eqref{asym:bintie} a label of $E$ outside $J$ lies in $D$ unless it lies in $P\cap AB$. Thus
+$\mu(E\setminus D)\le\mu(E\cap Z\cap AB)+\mu(E\cap J)$, and
+\[
+   L\bigl(\mu(E\cap Z\cap AB)\bigr)\le u_E(D)+\mu(E\cap J).
+\]
+Symmetrically, if the second clause is positive, then $E\subseteq W$ and
+$L(\mu(E\setminus(Z\cup AB)))\le u_E(A)+\mu(E\cap J)$. By Lemma~\ref{asym:centreactive} there is at
+most one set $E_1$ of the first kind and at most one set $E_2$ of the second. When both occur
+they are disjoint, as $E_1\subseteq W\cc$ and $E_2\subseteq W$. Here and below we omit the term
+for any $E_i$ that does not occur. Thus
+\[
+   \sum_Ev_Z^E(AB)\le u_{E_1}(D)+u_{E_2}(A)+\eps .
+\]
+\emph{The center entry of $AC$ at $W$.} In the same way
+$\sum_Ev_W^E(AC)\le u_{E_3}(D)+u_{E_4}(A)+\eps$, where $E_3\subseteq Z\cc$ and $E_4\subseteq Z$,
+when present, cross $W$.
+
+Among $R,E_2,E_4$ the sets that occur are distinct, since $E_2$ crosses $Z$ but not $W$, $E_4$
+crosses $W$, and $R$ crosses neither. The same holds for $S,E_1,E_3$. We have therefore used at
+most eight distinct terms of $\gamma_{\rm flags}/\lambda$, namely
+\[
+   u_R(A),\ u_{E_2}(A),\ u_{E_4}(A),\qquad u_S(D),\ u_{E_1}(D),\ u_{E_3}(D),\qquad u_P(B),\qquad u_Q(C).
+\]
+The four cells are disjoint, so their parts in $J$ have total size at most $\eps$. Adding up,
+\[
+   \gamma_{\rm flags}\ \ge\ \lambda\bigl(2\tau-3\eps\bigr)+\gamma_{\rm pairs}-2\theta ,
+\]
+and since $\lambda\tau-\theta=\beta$ and $3\lambda=1.2$,
+\[
+   \gamma_{\rm flags}+c_{\rm pairs}-c_{\rm flags}-\gamma_{\rm pairs}\ \ge\ 2\beta-1.2\,\eps+2\eps-2\beta=0.8\,\eps\ \ge0 .
+\]
+This completes the proof of Proposition~\ref{asym:binfnef}. \qed
+
+\subsection{Choosing the pairs}\label{asym:sample}
+We return to $q,m$ as in Theorem~\ref{thm:asymptotics}, with $d$ as in
+Section~3. Put $Q=q+1$. We have $m\ge8$ and
+\begin{equation}\label{asym:m}
+   \frac mQ<\frac{2\log(420q)/\beta^2+1}{q}<0.00325 .
+\end{equation}
+Indeed, the middle expression decreases with $q$ in our range, and
+$\log(420\cdot140\,000\,000)<25$.
+
+Choose $m$ out of the $Q$ projective linear forms over $\bF_q$ uniformly
+without replacement. Take representatives $L_1,\ldots,L_m$ and the $2m$
+sections $\pm L_i^d$ of $\cO_{\bP^1}(d)$.
+Call $z\in\bP^1(\bF_q)$ \emph{eligible} if none of the chosen forms vanishes at
+$z$. This excludes exactly $m$ points. At an eligible point $z$ use the
+frame induced by a nonzero vector in $\bF_q^2$ representing $z$. The
+sections take the two values $1,-1$, and changing the representative can
+only interchange them. Their fibers are complementary blocks, one label
+of each pair in each block.
+
+We count the violations of \eqref{asym:bounds} for $j$ distinct eligible
+parameters with a choice of signs at them, identifying a choice with its
+simultaneous reversal. For $j=2$ count just one violation per bad unordered
+pair. Indeed, if the normalized size of one intersection is $a$, then the
+other three have sizes $a,2-a,2-a$. Denote the total count by $B$.
+For each violation omit one of its parameters, with both signs, from the list
+used to define the centers. At least $Q-m-B$ parameters remain. They give
+distinct directions, since coincident partitions would violate the first bound.
+By construction \eqref{asym:bounds} holds for these directions.
+
+\subsubsection{The mean for one test}
+Fix $j$ distinct rational parameters $z_1,\ldots,z_j$ and signs
+$e_1,\ldots,e_j$. Choose a vector representative $v_i$ of each $z_i$. For a
+projective form $L$ let $Y(L)=2$ if $(\qc(L(v_i)))_i$ equals $(e_i)_i$ or
+$(-e_i)_i$, and let $Y(L)=0$ otherwise, in particular if any evaluation is zero.
+The two alternatives make $Y$ independent of the representative of $L$. If the
+parameters are all eligible, the sample average $\overline Y$ is exactly the
+normalized size of the prescribed intersection. Indeed, each contributing
+pair supplies one label, of normalized size $2/m$.
+
+For $j=2$, condition on eligibility. The sample is now uniform among subsets
+of the $q-1$ forms vanishing at neither point. The ratio $L(v_1)/L(v_2)$
+runs through $\bF_q^\times$ once, so $Y-1$ takes each sign equally often.
+
+For $3\le j\le5$ we use the full population of $Q$ forms, without conditioning.
+Its mean $\nu$ satisfies
+\begin{equation}\label{asym:mean}
+ \left|\nu-\frac4{2^j}\right|
+ \le \frac4{2^j Q}
+ \left(j+\binom j2(j-2)+\binom j4(2\sqrt q+1+j-4)\right)<0.0002 .
+\end{equation}
+In fact, away from the $j$ zero evaluations, expansion of the two sign
+conditions gives
+\[
+   Y(L)=\frac4{2^j}\sum_{\substack{J\subseteq\{1,\ldots,j\}\\\#J\ {\rm even}}}
+                \prod_{i\in J}e_i\qc(L(v_i)).
+\]
+Complete sums over the projective line of forms vanish for $\#J=2$, by the
+ratio argument. For $\#J=4$ the four zeroes are distinct. Send three of them
+to $0,1,\infty$ by a projective change of coordinates. Up to sign the sum
+is the cubic sum of Lemma~8.3, since a change of representative
+multiplies the product of the four forms by a fourth power. Taking
+$r=\lceil\sqrt q\rceil$ in that lemma bounds its absolute value by
+$q/r+r<2\sqrt q+1$. Omitting the other zeroes costs at most $j-\#J$ in
+each sum, proving \eqref{asym:mean}, where we used $\sqrt q>11\,800$.
+
+\subsubsection{The probability of a violation}
+For sampling without replacement, the expectation of the product of $m$
+positive factors is at most the $m$th power of their population mean.
+Indeed the expectation is the elementary symmetric sum of degree $m$
+divided by the number of samples. Maximize this symmetric sum on the
+closed simplex of nonnegative factors with fixed positive sum. The maximum
+is positive, so at least $m$ factors are positive there. Replacing two
+unequal factors $a,b$ by their average increases the symmetric sum by
+$(a-b)^2/4$ times the elementary symmetric sum of degree $m-2$ in the
+remaining factors, which is positive. Thus all factors are equal at a
+maximum. We apply this inequality to exponential moments.
+
+For two eligible parameters the conditional exponential moment of one
+centered draw is $\cosh s\le\exp(s^2/2)$. Applying the preceding inequality
+to the $m$ draws and Markov's inequality with $s=\pm\beta$ bounds the
+two-sided probability by $2\exp(-m\beta^2/2)$. Thus bad pairs contribute
+at most
+\[
+   \binom Q2\,2\exp(-m\beta^2/2)\le Q/420
+\]
+to $\mathbb E B$.
+
+For $3\le j\le5$, a violation at eligible parameters implies
+$\abs{\overline Y-\nu}\ge x$, where we subtract $0.0002$ from the
+tolerance in \eqref{asym:bounds}. The variance $\nu(2-\nu)$ of a draw is
+at most $v$ in the table, by \eqref{asym:mean}. The last column gives a
+lower bound on $x^2/(\beta^2(v+2x/3))$.
+\begin{center}
+\begin{tabular}{@{}crrr@{}}
+\toprule
+$j$&$x$&$v$&lower bound\\\midrule
+$3$&$0.0138$&$0.76$&$2.24$\\
+$4$&$0.0158$&$0.50$&$4.43$\\
+$5$&$0.0198$&$0.50$&$6.92$\\\bottomrule
+\end{tabular}
+\end{center}
+
+Let $X=Y-\nu$ or $\nu-Y$. Since $\mathbb EX=0$,
+$\mathbb E\abs X^k\le2^{k-2}v$ and $k!\ge2\cdot3^{k-2}$ for $k\ge2$,
+expanding the exponential gives
+\[
+ \log\mathbb E e^{sX}\le\frac{vs^2}{2(1-2s/3)},\qquad 0<s<3/2 .
+\]
+Use the product inequality and Markov's inequality with
+$s=x/(v+2x/3)$. By the table we get
+\[
+ \Pr\bigl(\abs{\overline Y-\nu}\ge x\bigr)
+ \le 2\exp\left(-\frac{mx^2}{2(v+2x/3)}\right)
+ \le 2(420q)^{-(j-1+1/5)} .
+\]
+There are $2^{j-1}\binom Qj$ tests up to simultaneous reversal. Using
+$\binom Qj\le Q q^{j-1}$ and $q^{1/5}>40$, we conclude that
+\begin{equation}\label{asym:failures}
+  \frac{\mathbb E B}{Q}\le \frac1{420}
+                       +\frac{8+16+32}{420^2\cdot40}.
+\end{equation}
+
+\subsubsection{The condition for nonlifting}
+Let $H$ be the indicator of failure of the sign condition of
+Proposition~3.4. As observed after that proposition,
+for each $t\in\bP^1(\bF_{q^2})\setminus\bP^1(\bF_q)$ exactly half the
+projective forms give each sign of $\qc_{q^2}(L(t))$.
+The probability that all sampled forms
+give the same sign is at most $2^{1-m}$. Thus
+$\mathbb E H\le q^2 2^{1-m}<10^{-6}$, using $m\ge8\log q$ and $\log 2>1/2$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:asymptotics}]
+By \eqref{asym:m} and \eqref{asym:failures} we have
+\[
+ \mathbb E\left(\frac{m+B}Q+H\right)
+  < 0.00325+\frac1{420}+\frac{56}{420^2\cdot40}+10^{-6}
+  < \frac{\theta}{1+\theta}.
+\]
+Choose a sample for which the expression in parentheses is at most its
+expectation. Then $H=0$, and we have a collection of at least $Q-m-B$
+directions satisfying \eqref{asym:bounds}. Use these directions in the
+definition \eqref{asym:binh} of $h$.
+
+The sections are distinct and there is no total collision, since the two
+members of a pair agree only at the zero of their form. Let
+$f\colon\bP^1\to\oM_{0,n}$ be the resulting map. By
+Proposition~2.2 and Lemma~\ref{asym:binbasic}, the first
+term in \textup{(2.4)} is $4d$ and every recorded set $Y$ contributes
+$h(Y)-\mu(Y)\le0$. This includes all contacts at the omitted parameters.
+At each retained parameter both complementary blocks are recorded, each
+contributing at most $1-\theta-2$. Consequently
+\[
+  \deg f^*D_h\le 2(q-1)-2(Q-m-B)(1+\theta)<0 .
+\]
+By Proposition~\ref{asym:binfnef} and Corollary~2.3 this
+gives a counterexample, with integral divisor $10^4n D_h$. Since $H=0$,
+Proposition~3.4 gives the assertion about lifting.
+\end{proof}
+
+\end{document}

@@ -2,8 +2,13 @@
 
 This repository contains the computer verifications for Valery Alexeev’s paper
 *Counterexamples to the F-conjecture in positive characteristic*. The programs
-check the finite calculations used in Sections 4–9. The coefficient tables
+check the finite calculations in Sections 4–8 and in the supplement. The coefficient tables
 and the lists of centers are part of the definitions of the divisors.
+
+The [supplement (PDF)](asymptotics/proof.pdf) proves the logarithmic bound
+on $n_0(p)$ stated in the introduction. Its [LaTeX source](asymptotics/proof.tex)
+compiles independently of the paper. From the repository root, run
+`latexmk -pdf -cd asymptotics/proof.tex`.
 
 ## Running the checks
 
@@ -50,7 +55,7 @@ divisors to the parametrizing line.
 | §6 | [`p5`](p5/) | Characteristic 5, 40 marks | −96 |
 | §7 | [`p7`](p7/) | Characteristic 7, 17 marks | −1 |
 | §8 | [`odd`](odd/) | Full paired power curves for $q=11,13,17,25$ | $-2(q+1)$ |
-| §9 | [`asymptotics`](asymptotics/) | Numerical estimates for the logarithmic bound | — |
+| Supplement | [`asymptotics`](asymptotics/) | Numerical estimates for the logarithmic bound | — |
 
 The notation below follows the corresponding section of the paper. A subset
 of labels is stored as a nonnegative integer. Bit $i$, starting with the
@@ -179,16 +184,16 @@ remaining orders use the following checks.
   The four `Checks` lines follow cases (a)–(d) in that order. The degrees
   are −24 and −28.
 
-### §9. Logarithmic bound
+### Supplement. Logarithmic bound
 
 [`asymptotics/check.py`](asymptotics/check.py) enumerates the 11 graphs
 with five edges, maximum degree two and no isolated vertices. It checks the
-reduction to four disjoint edges or one of the four graphs in Lemma 9.4
+reduction to four disjoint edges or one of the four graphs in Lemma A.4
 and computes their coefficients by summing over sign vectors. The smallest
 lower bound is $72413/32000>2.26$.
 
-The same program checks the numerical bounds in Proposition 9.7 and the
-sampling estimates in §9.5 using rational arithmetic. It uses 60 terms of
+The same program checks the numerical bounds in Proposition A.7 and the
+sampling estimates in §A.5 using rational arithmetic. It uses 60 terms of
 the series for $\exp(25)$ to bound the logarithm at $q=140,000,000$.
 The final comparison is $50759/9000000<57/10057$. The proof of existence
 is probabilistic. This check uses no random trials.
